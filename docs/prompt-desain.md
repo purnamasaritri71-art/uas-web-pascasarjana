@@ -13,26 +13,19 @@ Halaman deskop yang wajib ada:
 Gunakan komponen, jarak, dan tipografi yang konsisten di semua halaman, serta pastikan tata letak nyaman di lebar 360 px dan 1366 px.
 
 Catatan revisi (isi setelah uji di Stitch):
-# Revisi 1
+# Revisi
 
-# Halaman login
-- Judul kotak email/nip: ubah jadi Email Institusi. 
-- Judul masuk panel admin: ubah jadi "Login Pengelola".
-- Contoh email & sandi di halaman: hapus isi. (di laravel aja)
-- Tombol login sambungkan ke proses login Laravel (nanti).
-- Lupa sandi: ganti jadi teks info "hubungi pengelola sistem".
-- Nama kampus: tetap pakai Universitas Nusantara dulu.
+## Halaman Program Studi & Fasilitas
+- Ganti "Portal Admin" / "Login Admin" menjadi "Portal Pengelola" / "Login Pengelola".
+- Hubungkan link "Kurikulum" pada kartu prodi dan tautan dummy (`href="#"`) di footer ke route/URL asli.
+- Ambil data prodi dan fasilitas secara dinamis dari database di Laravel.
 
-# Halaman Dashboard
-- Sidebar & topbar: "Panel Admin" -> "Panel Pengelola".
-- Judul utama: "Ringkasan Dashboard Admin" -> "Dashboard Pengelola".
-- Subjudul header: "Pemantauan konten, jadwal seminar, dan aktivitas terbaru." (hapus tanggal).
-- Peran profil: "Super Administrator" -> "Admin".
-- Kartu KPI ke-4: hapus "Pengguna Staf Aktif".
-- Agenda Terdekat: pakai kolom bulan sederhana.
-- Bagian aksi cepat: "Aksi Cepat Pengelola" -> "Pintasan"
+## Halaman Berita & Pengumuman
+- [Stitch] Ganti "Portal Admin" / "Login Admin" menjadi "Portal Pengelola" / "Login Pengelola".
+- [Stitch] Samakan angka pada tab "Semua" dengan jumlah artikel yang tampil.
+- [Laravel] Aktifkan pencarian judul/isi berita, hubungkan tombol "Unduh Dokumen" & lampiran ke file asli, ambil data dari database, dan ganti tautan `href="#"` di footer dengan route asli.
 
-# Halaman Kelola Data
-- Sidebar: "Panel Admin" -> "Panel Pengelola".
-- Hapus baris tab/pil modul di atas kolom pencarian (cukup pakai menu di sidebar kiri).
-- Data contoh modul Pengguna: ganti "Super Administrator" -> "Admin", dan "operator program studi, dan pengelola humas" -> "Admin dan Editor".
+## Halaman Beranda
+- Ganti "Portal Admin" / "Login Admin" menjadi "Portal Pengelola" / "Login Pengelola".
+- Ambil data statistik hero, berita, pengumuman, program studi, fasilitas, dan sorotan jadwal seminar dari database di Laravel.
+- Ganti tautan dummy (`href="#"`) di footer dengan route/URL asli.
