@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pengelola — Universitas Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="976df9a1b1cfbb20===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2A4D',
+        'gold': '#D4A017',
+        'gold-bright': '#FFC641',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#001531',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2A4D',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#795900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC641',
+        'light-on-secondary-container': '#261A00',
+        'light-tertiary': '#251000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#432100',
+        'light-on-tertiary-container': '#FFDCC2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FC',
+        'light-on-background': '#1A1B1E',
+        'light-surface': '#FAF9FC',
+        'light-surface-dim': '#DBD9DD',
+        'light-surface-bright': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1A1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F2F0F4',
+        'light-inverse-primary': '#B0C7F3',
+        'dark-primary': '#B0C7F3',
+        'dark-on-primary': '#173154',
+        'dark-primary-container': '#0F2A4D',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#F6BE39',
+        'dark-on-secondary': '#402D00',
+        'dark-secondary-container': '#C59300',
+        'dark-on-secondary-container': '#37332E',
+        'dark-tertiary': '#F6BA8A',
+        'dark-on-tertiary': '#4B2704',
+        'dark-tertiary-container': '#432100',
+        'dark-on-tertiary-container': '#FFDCC2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1E',
+        'dark-surface-container': '#1F2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#485F85',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Admin Topbar (360px) -->
+  <div class="lg:hidden bg-light-primary-container text-light-on-primary border-b-2 border-gold px-gutter-md py-3 flex items-center justify-between">
+    <div class="flex items-center gap-gutter-sm">
+      <div class="w-8 h-8 rounded bg-gold-bright text-light-on-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+      </div>
+      <span class="font-headline text-headline-sm">Panel Pengelola</span>
+    </div>
+    <button id="admin-menu-btn" type="button" aria-label="Buka sidebar admin" class="p-2 rounded bg-light-primary text-light-on-primary">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+    </button>
+  </div>
+
+  <!-- Sidebar Admin -->
+  <aside id="admin-sidebar" class="hidden lg:flex w-full lg:w-[260px] shrink-0 bg-light-primary-container text-light-on-primary flex-col justify-between border-r border-light-outline min-h-screen">
+    <div class="flex flex-col">
+      <div class="p-gutter-lg border-b border-light-outline flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded bg-gold-bright text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-on-primary leading-tight">Panel Pengelola</span>
+          <span class="font-body text-body-sm text-light-on-primary-container">Sekolah Pascasarjana</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-gutter-xs font-label text-label-md">
+        <a href="DashboardAdmin.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <div class="pt-gutter-sm pb-1 px-3 font-label text-label-sm text-light-on-primary-container uppercase">Kelola Konten &amp; Data</div>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=berita" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">newspaper</span>
+          <span>Kelola Berita</span>
+        </a>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=pengumuman" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">campaign</span>
+          <span>Kelola Pengumuman</span>
+        </a>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=seminar" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event_note</span>
+          <span>Kelola Jadwal Seminar</span>
+        </a>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=prodi" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          <span>Kelola Program Studi</span>
+        </a>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=fasilitas" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">apartment</span>
+          <span>Kelola Fasilitas</span>
+        </a>
+        <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=pengguna" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group</span>
+          <span>Kelola Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-light-outline flex flex-col gap-gutter-xs">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-primary-container hover:text-gold-bright font-label text-label-md">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">public</span>
+        <span>Lihat Portal Publik</span>
+      </a>
+      <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-gold-bright hover:bg-light-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+        <span>Keluar Sesi</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-primary">Dashboard Pengelola</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Pemantauan konten, jadwal seminar, dan aktivitas terbaru.</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm bg-light-surface-container-low px-3 py-2 rounded border border-light-outline-variant">
+        <div class="w-8 h-8 rounded-full bg-light-primary-container text-gold-bright flex items-center justify-center font-label text-label-md">HW</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-light-on-surface">Dr. Hendra Wijaya, M.Kom.</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- KPI Stat Cards -->
+      <section aria-label="Statistik Portal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Berita &amp; Pengumuman</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">newspaper</span>
+          </div>
+          <div class="font-headline text-display-md-mobile text-light-primary tabular-nums">128</div>
+          <span class="font-body text-body-sm text-success">+6 publikasi bulan ini</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Seminar Terjadwal</span>
+            <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">event_note</span>
+          </div>
+          <div class="font-headline text-display-md-mobile text-light-primary tabular-nums">12</div>
+          <span class="font-body text-body-sm text-light-on-surface-variant">4 Ujian Promosi Doktor</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Program Studi S2 &amp; S3</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">school</span>
+          </div>
+          <div class="font-headline text-display-md-mobile text-light-primary tabular-nums">14</div>
+          <span class="font-body text-body-sm text-light-on-surface-variant">8 Magister • 6 Doktor</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Content: Seminar Mendatang & Aktivitas Terbaru -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Tabel Ringkas Seminar -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-primary">Agenda Seminar Terdekat</h2>
+            <div class="flex items-center gap-gutter-md">
+              <select id="filter-bulan-seminar" aria-label="Filter bulan agenda seminar" class="bg-light-surface-container-lowest border border-light-outline-variant rounded px-3 py-1.5 font-label text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="Desember" selected>Desember</option>
+                <option value="Januari">Januari</option>
+              </select>
+              <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=seminar" class="font-label text-label-md text-light-primary hover:text-light-secondary">Kelola Jadwal</a>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse min-w-[480px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-light-on-surface">Tanggal</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-light-on-surface">Jam</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-light-on-surface">Mahasiswa</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-light-on-surface">Jenis</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-md text-light-on-surface">Status</th>
+                </tr>
+              </thead>
+              <tbody id="agenda-seminar-body" class="divide-y divide-light-outline-variant">
+                <tr data-bulan="Desember">
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">28 Des</td>
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">09.00</td>
+                  <td class="px-2.5 py-3 font-body text-body-md">Raka Pratama, M.Si.</td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface-variant">Promosi Doktor</td>
+                  <td class="px-2.5 py-3"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Siap</span></td>
+                </tr>
+                <tr data-bulan="Desember">
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">29 Des</td>
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">13.00</td>
+                  <td class="px-2.5 py-3 font-body text-body-md">Siti Rahmawati, S.Pd.</td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface-variant">Seminar Hasil</td>
+                  <td class="px-2.5 py-3"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Siap</span></td>
+                </tr>
+                <tr data-bulan="Desember">
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">30 Des</td>
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">10.00</td>
+                  <td class="px-2.5 py-3 font-body text-body-md">Drs. Agus Setiawan, M.M.</td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface-variant">Seminar Proposal</td>
+                  <td class="px-2.5 py-3"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu Berkas</span></td>
+                </tr>
+                <tr data-bulan="Januari" class="hidden">
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">06 Jan</td>
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">09.30</td>
+                  <td class="px-2.5 py-3 font-body text-body-md">Nadia Kusuma, M.T.</td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface-variant">Promosi Doktor</td>
+                  <td class="px-2.5 py-3"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Siap</span></td>
+                </tr>
+                <tr data-bulan="Januari" class="hidden">
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">12 Jan</td>
+                  <td class="px-2.5 py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">14.00</td>
+                  <td class="px-2.5 py-3 font-body text-body-md">Bima Mahendra, S.E.</td>
+                  <td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface-variant">Seminar Proposal</td>
+                  <td class="px-2.5 py-3"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu Berkas</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Pintasan & Log Aktivitas -->
+        <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-primary">Pintasan</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=berita" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-sm transition-colors">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">add_circle</span>
+              <span class="font-label text-label-md text-light-on-surface">Terbitkan Berita</span>
+            </a>
+            <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=pengumuman" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-sm transition-colors">
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">campaign</span>
+              <span class="font-label text-label-md text-light-on-surface">Buat Pengumuman</span>
+            </a>
+            <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=seminar" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-sm transition-colors">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">event</span>
+              <span class="font-label text-label-md text-light-on-surface">Tambah Jadwal Seminar</span>
+            </a>
+            <a href="../kelola-data-admin/KelolaDataAdmin.html?modul=pengguna" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-sm transition-colors">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">person_add</span>
+              <span class="font-label text-label-md text-light-on-surface">Kelola Pengguna</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-lg text-light-on-surface">Aktivitas Pembaruan Terakhir</h3>
+            <ul class="divide-y divide-light-outline-variant font-body text-body-sm">
+              <li class="py-2 flex justify-between gap-2">
+                <span class="text-light-on-surface">Pengumuman Yudisium Feb 2027 diterbitkan</span>
+                <span class="font-mono text-light-on-surface-variant tabular-nums shrink-0">08.15</span>
+              </li>
+              <li class="py-2 flex justify-between gap-2">
+                <span class="text-light-on-surface">Ruang sidang Raka Pratama diperbarui</span>
+                <span class="font-mono text-light-on-surface-variant tabular-nums shrink-0">Kemarin</span>
+              </li>
+              <li class="py-2 flex justify-between gap-2">
+                <span class="text-light-on-surface">Data fasilitas Auditorium Lt. 3 disunting</span>
+                <span class="font-mono text-light-on-surface-variant tabular-nums shrink-0">22 Des</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('admin-menu-btn');
+      var sidebar = document.getElementById('admin-sidebar');
+      if (btn && sidebar) {
+        btn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      var monthFilter = document.getElementById('filter-bulan-seminar');
+      var agendaBody = document.getElementById('agenda-seminar-body');
+      if (monthFilter && agendaBody) {
+        monthFilter.addEventListener('change', function () {
+          var selectedMonth = monthFilter.value;
+          var rows = agendaBody.querySelectorAll('tr[data-bulan]');
+          rows.forEach(function (row) {
+            if (row.getAttribute('data-bulan') === selectedMonth) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

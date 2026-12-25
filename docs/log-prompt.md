@@ -1,0 +1,28 @@
+- Tugas 1 (`docs/PRD.md`): Menyusun dan merapikan PRD Portal Sekolah Pascasarjana (fitur publik, modul khusus seminars & info S2/S3, RBAC admin/editor, skema tabel, kriteria selesai).
+- Tugas 2 (`AGENTS.md`, `docs/prompt-desain.md`): Menyiapkan aturan agen Laravel 13/PostgreSQL dan prompt desain.
+
+## Sudah di Revisi: 
+- Halaman Login (Stitch) — ACC
+  - Tata letak, label, judul, input kosong, info lupa sandi, dan nama kampus sesuai.
+  - `<title>` diubah menjadi "Login Pengelola — Universitas Nusantara".
+- Dashboard (Stitch) — ACC
+  - `<title>` Universitas Nusantara (di UI masih "Sekolah Pascasarjana").
+  - Label "Panel Pengelola" & "Dashboard Pengelola", subjudul tanpa tanggal, peran "Admin", KPI ke-4 dihapus, dan "Pintasan".
+  - Filter bulan (Desember–Januari) + kolom Tanggal/Jam; bulan dinamis disiapkan di Laravel.
+- Halaman Kelola Data (Stitch) — ACC
+  - `<title>` diubah menjadi "Kelola Data Pengelola — Universitas Nusantara", sidebar "Panel Pengelola".
+  - Tab/pil modul dihapus; contoh peran Pengguna jadi "Admin" dan "Admin dan Editor".
+- Halaman Jadwal & Detail Seminar (Stitch) — ACC
+  - `<title>` diubah menjadi "Jadwal & Detail Seminar — Universitas Nusantara", label "Portal Pengelola" / "Login Pengelola".
+  - Pencarian, filter, empty state, aksi "Daftar Hadir Peserta" & "Ringkasan PDF", serta link footer ke URL/rute asli.
+  - Label placeholder ringkasan header dibersihkan (sinkron DB disiapkan di Laravel)
+- Program Studi & Fasilitas — ACC
+  - Judul tab "Program Studi & Fasilitas — Universitas Nusantara", label "Portal Pengelola" / "Login Pengelola".
+  - Link "Kurikulum" S2–S3 dan tautan footer sudah mengarah ke URL/rute asli.
+- Berita & Pengumuman — ACC
+  - Judul tab "Berita & Pengumuman — Universitas Nusantara", label "Portal Pengelola" / "Login Pengelola".
+  - Tab "Semua" sudah tanpa angka, 4 artikel tetap tampil.
+  - Link lampiran/unduh dokumen dan tautan footer sudah mengarah ke URL/rute asli.
+- Beranda — ACC
+  - Label "Portal Pengelola" / "Login Pengelola" sudah sesuai.
+  - Tautan footer sudah mengarah ke URL/rute asli.
