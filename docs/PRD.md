@@ -23,6 +23,8 @@ Portal resmi Sekolah Pascasarjana sebagai pusat informasi akademik, profil progr
 * CRUD Modul Khusus Jadwal Seminar (`seminars`).
 * CRUD Program Studi S2/S3 (`study_programs`) & Fasilitas (`facilities`) - khusus `admin`.
 * Manajemen Pengguna (`users`) - khusus `admin`.
+* Login & logout (tanpa registrasi publik, pembatasan percobaan login, akun admin awal diambil dari `.env`).
+
 
 ## 5. Hak Akses (Role-Based Access Control)
 - `admin`: Akses penuh ke seluruh modul termasuk `study_programs`, `facilities`, dan manajemen `users`.
@@ -50,3 +52,4 @@ Portal resmi Sekolah Pascasarjana sebagai pusat informasi akademik, profil progr
 * Feature test lulus (`php artisan test`, minimal 5 test), termasuk pembuktian `editor` mendapat **403** saat mengakses manajemen pengguna.
 * Tampilan rapi di lebar **360 px** dan **1366 px**.
 * Database berjalan di PostgreSQL Supabase (Data API nonaktif), unggahan gambar di Supabase Storage, dan aplikasi dapat diakses di URL Vercel.
+* Feature test lulus (`php artisan test`, minimal 5 test, termasuk `editor` mendapat **403** saat membuka manajemen pengguna).
