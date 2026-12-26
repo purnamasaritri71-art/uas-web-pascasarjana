@@ -12,8 +12,8 @@
       <div class="flex items-center gap-gutter-sm bg-light-surface-container-low px-3 py-2 rounded border border-light-outline-variant">
         <div class="w-8 h-8 rounded-full bg-light-primary-container text-gold-bright flex items-center justify-center font-label text-label-md">HW</div>
         <div class="flex flex-col">
-          <span class="font-label text-label-md text-light-on-surface">Dr. Hendra Wijaya, M.Kom.</span>
-          <span class="font-body text-body-sm text-light-on-surface-variant">Admin</span>
+          <span class="font-label text-label-md text-light-on-surface">{{ auth()->user()?->name }}</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">{{ ucfirst(auth()->user()?->role ?? 'editor') }}</span>
         </div>
       </div>
     </header>
@@ -113,10 +113,12 @@
               <span class="material-symbols-outlined text-light-primary" aria-hidden="true">event</span>
               <span class="font-label text-label-md text-light-on-surface">Tambah Jadwal Seminar</span>
             </a>
+            @if (auth()->user()?->isAdmin())
             <a href="{{ route('admin.kelola-data', ['modul' => 'pengguna']) }}" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-sm transition-colors">
               <span class="material-symbols-outlined text-light-primary" aria-hidden="true">person_add</span>
               <span class="font-label text-label-md text-light-on-surface">Kelola Pengguna</span>
             </a>
+            @endif
           </div>
 
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">

@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\KelolaDataController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,14 +21,19 @@ Route::get('/jadwal-seminar', function () {
     return view('public.jadwal-seminar');
 })->name('jadwal-seminar');
 
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login')->name('login.store');
+});
 
-Route::get('/admin/dashboard', function () {
-    return view('admin.dashboard');
-})->name('admin.dashboard');
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
-Route::get('/admin/kelola-data', function () {
-    return view('admin.kelola-data');
-})->name('admin.kelola-data');
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+
+    Route::get('/kelola-data', KelolaDataController::class)->name('kelola-data');
+
+    Route::get('/users', [UserController::class, 'index'])->middleware('role:admin')->name('users.index');
+});

@@ -156,14 +156,21 @@ globalThis.tailwind.config = {
           </p>
         </div>
 
-        <form action="{{ Route::has('login') ? route('login') : '#' }}" method="POST" class="flex flex-col gap-gutter-md">
+        <form action="{{ route('login') }}" method="POST" class="flex flex-col gap-gutter-md">
             @csrf
+            @if ($errors->any())
+              <div role="alert" class="rounded border border-light-error bg-light-error-container px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-error-container">
+                @foreach ($errors->all() as $error)
+                  <p>{{ $error }}</p>
+                @endforeach
+              </div>
+            @endif
           <!-- COMPONENT: input-field-icon -->
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Institusi</span>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">mail</span>
-              <input id="admin-email" name="email" type="email" required inputmode="email" autocomplete="username" class="w-full pl-10 pr-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <input id="admin-email" name="email" type="email" value="{{ old('email') }}" required inputmode="email" autocomplete="username" class="w-full pl-10 pr-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
           </label>
 
@@ -181,7 +188,7 @@ globalThis.tailwind.config = {
 
           <div class="flex items-center justify-between gap-gutter-sm">
             <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <input type="checkbox" name="remember" value="1" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
               <span class="font-body text-body-sm text-light-on-surface-variant">Ingat sesi perangkat ini</span>
             </label>
             <span class="font-body text-body-sm text-light-on-surface-variant">hubungi pengelola sistem</span>

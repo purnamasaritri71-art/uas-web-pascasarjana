@@ -108,7 +108,7 @@ $modules = [
     ],
 ];
 
-$modul = request()->query('modul', 'berita');
+$modul = $modul ?? request()->query('modul', 'berita');
 if (! array_key_exists($modul, $modules)) {
     $modul = 'berita';
 }

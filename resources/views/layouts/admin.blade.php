@@ -169,6 +169,7 @@ globalThis.tailwind.config = {
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event_note</span>
           <span>Kelola Jadwal Seminar</span>
         </a>
+        @if (auth()->user()?->isAdmin())
         <a href="{{ route('admin.kelola-data', ['modul' => 'prodi']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'prodi') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
           <span>Kelola Program Studi</span>
@@ -181,6 +182,7 @@ globalThis.tailwind.config = {
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group</span>
           <span>Kelola Pengguna</span>
         </a>
+        @endif
       </nav>
     </div>
 
@@ -189,10 +191,13 @@ globalThis.tailwind.config = {
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">public</span>
         <span>Lihat Portal Publik</span>
       </a>
-      <a href="{{ Route::has('logout') ? route('logout') : route('login') }}" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-gold-bright hover:bg-light-primary font-label text-label-md">
-        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
-        <span>Keluar Sesi</span>
-      </a>
+      <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="w-full flex items-center gap-gutter-sm px-3 py-2 rounded text-gold-bright hover:bg-light-primary font-label text-label-md text-left cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+          <span>Keluar Sesi</span>
+        </button>
+      </form>
     </div>
   </aside>
 
