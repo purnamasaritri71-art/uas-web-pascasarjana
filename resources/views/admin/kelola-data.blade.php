@@ -1,234 +1,205 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Data Pengelola — Universitas Nusantara')
-@section('mobile-title', 'Kelola Data Portal')
+@section('title', $meta['title'] . ' — Portal Pengelola')
+@section('mobile-title', $meta['title'])
 
 @section('content')
-@php
-$modules = [
-    'berita' => [
-        'title' => 'Kelola Berita Kampus',
-        'desc' => 'Tambah, sunting, dan publikasikan artikel berita akademik Sekolah Pascasarjana.',
-        'btn' => 'Tambah Berita Baru',
-        'formTitle' => 'Formulir Entri Berita',
-        'headers' => ['Judul Berita', 'Kategori', 'Tanggal', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Simposium Nasional Riset Berkelanjutan 2026', 'Simposium', '22 Des 2026'], 'status' => 'Terbit', 'tone' => 'success'],
-            ['cols' => ['Akses Jurnal Internasional Terindeks Diperluas', 'Kerja Sama', '18 Des 2026'], 'status' => 'Terbit', 'tone' => 'success'],
-            ['cols' => ['Kuliah Umum Tata Kelola Energi Daerah', 'Akademik', '14 Des 2026'], 'status' => 'Draf', 'tone' => 'warning'],
-        ],
-        'f1' => 'Judul Berita', 'v1' => 'Simposium Nasional Riset Berkelanjutan 2026',
-        'f2' => 'Kategori / Jenjang', 'v2' => 'Simposium & Riset',
-        'f3' => 'Tanggal / Kode', 'v3' => '22 Des 2026',
-        'f4' => 'Ringkasan / Keterangan', 'v4' => 'Lebih dari 180 peneliti pascasarjana mempresentasikan temuan lintas disiplin di Auditorium Utama Universitas Nusantara.',
-    ],
-    'pengumuman' => [
-        'title' => 'Kelola Pengumuman Resmi',
-        'desc' => 'Kelola surat edaran, jadwal yudisium, heregistrasi, dan informasi hibah mahasiswa.',
-        'btn' => 'Buat Pengumuman Baru',
-        'formTitle' => 'Formulir Pengumuman',
-        'headers' => ['Judul Pengumuman', 'Prioritas', 'Batas Waktu', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Pendaftaran Yudisium Periode Februari 2027 Dibuka', 'Akademik', '20 Jan 2027'], 'status' => 'Terbit', 'tone' => 'success'],
-            ['cols' => ['Heregistrasi Mahasiswa Magister & Doktor Semester Genap', 'Penting', '10 Jan 2027'], 'status' => 'Terbit', 'tone' => 'success'],
-            ['cols' => ['Panggilan Ujian Proposal Disertasi Gelombang I', 'Akademik', '05 Jan 2027'], 'status' => 'Draf', 'tone' => 'warning'],
-        ],
-        'f1' => 'Judul Pengumuman', 'v1' => 'Pendaftaran Yudisium Periode Februari 2027 Dibuka',
-        'f2' => 'Prioritas', 'v2' => 'Penting / Akademik',
-        'f3' => 'Batas Waktu', 'v3' => '20 Jan 2027',
-        'f4' => 'Keterangan Pengumuman', 'v4' => 'Mahasiswa Magister dan Doktor yang telah lulus ujian akhir dapat mengunggah berkas yudisium.',
-    ],
-    'seminar' => [
-        'title' => 'Kelola Jadwal Seminar',
-        'desc' => 'Atur jadwal seminar proposal, seminar hasil, dan ujian terbuka promosi doktor.',
-        'btn' => 'Tambah Jadwal Seminar',
-        'formTitle' => 'Formulir Jadwal Seminar',
-        'headers' => ['Judul Penelitian / Disertasi', 'Mahasiswa', 'Jadwal', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Model Ketahanan Ekosistem Pesisir Berbasis Tata Kelola Kolaboratif', 'Raka Pratama, M.Si. (S3)', '24 Des 2026 • 09.00 WIB • Auditorium Lt. 3'], 'status' => 'Terjadwal', 'tone' => 'success'],
-            ['cols' => ['Evaluasi Transformasi Digital Manajemen Sekolah Menengah', 'Siti Rahmawati, S.Pd. (S2)', '26 Des 2026 • 13.00 WIB • Ruang Sidang 204'], 'status' => 'Terjadwal', 'tone' => 'success'],
-            ['cols' => ['Dinamika Ekonomi Sirkular pada Kawasan Industri Menengah', 'Drs. Agus Setiawan, M.M. (S3)', '29 Des 2026 • 10.00 WIB • Ruang Sidang 102'], 'status' => 'Menunggu Berkas', 'tone' => 'warning'],
-        ],
-        'field1_multiline' => true,
-        'field3_full' => true,
-        'field3_multiline' => true,
-        'f1' => 'Judul Penelitian / Disertasi', 'v1' => 'Model Ketahanan Ekosistem Pesisir Berbasis Tata Kelola Kolaboratif',
-        'f2' => 'Nama Mahasiswa & Jenjang', 'v2' => 'Raka Pratama, M.Si. (S3)',
-        'f3' => 'Tanggal, Jam & Ruang', 'v3' => '24 Des 2026 • 09.00 WIB • Auditorium Lt. 3',
-        'f4' => 'Tim Promotor / Penguji & Abstrak', 'v4' => 'Promotor: Prof. Dr. Siti Aminah | Ko-Promotor: Dr. Ratna Kusuma, M.Si.',
-    ],
-    'prodi' => [
-        'title' => 'Kelola Program Studi (S2 & S3)',
-        'desc' => 'Perbarui daftar program studi Magister dan Doktor, akreditasi, serta ketua program studi.',
-        'btn' => 'Tambah Program Studi',
-        'formTitle' => 'Formulir Program Studi',
-        'headers' => ['Nama Program Studi', 'Jenjang', 'Akreditasi', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Magister Ilmu Lingkungan', 'S2', 'Unggul BAN-PT'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Magister Manajemen Pendidikan', 'S2', 'Baik Sekali'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Doktor Studi Pembangunan', 'S3', 'Unggul BAN-PT'], 'status' => 'Aktif', 'tone' => 'success'],
-        ],
-        'f1' => 'Nama Program Studi', 'v1' => 'Magister Ilmu Lingkungan',
-        'f2' => 'Jenjang & Akreditasi', 'v2' => 'S2 Magister • Unggul BAN-PT',
-        'f3' => 'Beban SKS & Lama Studi', 'v3' => '36 SKS • 4 Semester',
-        'f4' => 'Deskripsi Singkat & Ketua Prodi', 'v4' => 'Ketua Prodi: Dr. Ratna Kusuma, M.Si. — Fokus pada pengelolaan sumber daya alam berkelanjutan.',
-    ],
-    'fasilitas' => [
-        'title' => 'Kelola Fasilitas Akademik',
-        'desc' => 'Kelola data laboratorium, perpustakaan riset, auditorium, dan kapasitas ruang.',
-        'btn' => 'Tambah Fasilitas',
-        'formTitle' => 'Formulir Data Fasilitas',
-        'headers' => ['Nama Fasilitas', 'Lokasi', 'Kapasitas', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Perpustakaan Riset & Ruang Baca', 'Gedung Utama Lt. 2', '120 Kursi'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Auditorium Utama', 'Gedung Pascasarjana Lt. 3', '350 Kursi'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Laboratorium Riset Lingkungan', 'Gedung Riset Lt. 1', '40 Peneliti'], 'status' => 'Pemeliharaan', 'tone' => 'warning'],
-        ],
-        'f1' => 'Nama Fasilitas', 'v1' => 'Perpustakaan Riset & Ruang Baca',
-        'f2' => 'Lokasi Gedung', 'v2' => 'Gedung Utama Lt. 2',
-        'f3' => 'Kapasitas', 'v3' => '120 Kursi',
-        'f4' => 'Deskripsi Sarana', 'v4' => 'Dilengkapi bilik diskusi kedap suara dan akses penuh ke basis data jurnal internasional.',
-    ],
-    'pengguna' => [
-        'title' => 'Kelola Pengguna & Hak Akses',
-        'desc' => 'Atur akun administrator, Admin dan Editor portal.',
-        'btn' => 'Tambah Pengguna Baru',
-        'formTitle' => 'Formulir Akun Pengguna',
-        'headers' => ['Nama Lengkap', 'Peran', 'Surel Institusi', 'Status', 'Aksi'],
-        'rows' => [
-            ['cols' => ['Dr. Hendra Wijaya, M.Kom.', 'Admin', 'hendra.wijaya@pascasarjana.ac.id'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Dr. Ratna Kusuma, M.Si.', 'Editor', 'ratna.kusuma@pascasarjana.ac.id'], 'status' => 'Aktif', 'tone' => 'success'],
-            ['cols' => ['Prof. Dr. Siti Aminah', 'Editor', 'siti.aminah@pascasarjana.ac.id'], 'status' => 'Aktif', 'tone' => 'success'],
-        ],
-        'field3_full' => true,
-        'f1' => 'Nama Lengkap & Gelar', 'v1' => 'Dr. Hendra Wijaya, M.Kom.',
-        'f2' => 'Peran / Hak Akses', 'v2' => 'Admin',
-        'f3' => 'Surel Institusi', 'v3' => 'hendra.wijaya@pascasarjana.ac.id',
-        'f4' => 'Catatan Unit Kerja', 'v4' => 'Pusat Data dan Sistem Informasi Sekolah Pascasarjana.',
-    ],
-];
-
-$modul = $modul ?? request()->query('modul', 'berita');
-if (! array_key_exists($modul, $modules)) {
-    $modul = 'berita';
-}
-$current = $modules[$modul];
-@endphp
-
-    <!-- Top Header -->
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
       <div>
-        <h1 id="modul-title" class="font-headline text-headline-lg text-light-primary">{{ $current['title'] }}</h1>
-        <p id="modul-desc" class="font-body text-body-sm text-light-on-surface-variant">{{ $current['desc'] }}</p>
+        <h1 class="font-headline text-headline-lg text-light-primary">{{ $meta['title'] }}</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant">{{ $meta['desc'] }}</p>
       </div>
-      <!-- COMPONENT: button-with-icon -->
-      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
+      <button type="button" @click="formOpen = true; $nextTick(() => document.getElementById('crud-form')?.scrollIntoView({ behavior: 'smooth' }))" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change cursor-pointer">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add</span>
-        <span data-design-text-token="label-lg" id="btn-add-label">{{ $current['btn'] }}</span>
+        <span>{{ $meta['button'] }}</span>
       </button>
     </header>
 
-    <main class="flex-1 p-gutter-md lg:p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
-      <!-- Data Table (7 cols) -->
+    <main x-data="{ formOpen: true }" class="flex-1 p-gutter-md lg:p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+      @if (session('status'))
+        <div class="xl:col-span-12 rounded border border-success bg-success-container text-on-success-container px-gutter-md py-3 font-label text-label-md" role="status">
+          {{ session('status') }}
+        </div>
+      @endif
+
       <section class="xl:col-span-7 flex flex-col gap-gutter-md min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div class="w-full sm:w-72">
-            <!-- COMPONENT: input-field-search -->
-            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
-              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Cari data</span>
+          <form method="GET" action="{{ route($meta['resource'] . '.index') }}" class="w-full sm:w-72" role="search">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="sr-only font-label text-label-md">Cari data</span>
               <div class="relative flex items-center">
                 <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-headline-sm pointer-events-none" aria-hidden="true">search</span>
-                <input type="search" placeholder="Cari entri dalam tabel..." class="w-full pl-10 pr-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input type="search" name="q" value="{{ $search }}" placeholder="Cari entri dalam tabel..." class="w-full pl-10 pr-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
               </div>
             </label>
-          </div>
-          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan {{ count($current['rows']) }} entri</span>
+          </form>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Menampilkan {{ $items->count() }} dari {{ $items->total() }} entri</span>
         </div>
 
-        <!-- COMPONENT: table-interactive -->
-        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto shadow-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto shadow-sm">
           <table class="w-full text-left border-collapse min-w-[640px]">
             <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
-              <tr id="table-head-row">
-                @foreach($current['headers'] as $header)
-                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface {{ $loop->last ? 'text-right' : '' }}"><span data-design-text-token="label-md">{{ $header }}</span></th>
+              <tr>
+                @foreach ($meta['headers'] as $header)
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface {{ $loop->last ? 'text-right' : '' }}">{{ $header }}</th>
                 @endforeach
               </tr>
             </thead>
-            <tbody id="table-body" class="divide-y divide-light-outline-variant">
-              @foreach($current['rows'] as $row)
-                <tr class="hover:bg-light-surface-container-low transition-colors">
-                  <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[260px] break-words">{{ $row['cols'][0] }}</td>
-                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant max-w-[180px] break-words">{{ $row['cols'][1] }}</td>
-                  <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums max-w-[220px] break-words">{{ $row['cols'][2] }}</td>
-                  <td class="px-gutter-md py-3.5"><span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm font-label text-label-sm {{ $row['tone'] === 'warning' ? 'bg-warning-container text-on-warning-container' : 'bg-success-container text-on-success-container' }}">{{ $row['status'] }}</span></td>
+            <tbody class="divide-y divide-light-outline-variant">
+              @forelse ($items as $row)
+                <tr class="hover:bg-light-surface-container-low transition-colors {{ $item?->is($row) ? 'bg-light-surface-container-low' : '' }}">
+                  @switch($modul)
+                    @case('berita')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[260px] break-words">
+                        <a href="{{ route('public.berita.show', $row) }}" target="_blank" class="hover:text-light-secondary hover:underline">{{ $row->title }}</a>
+                      </td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant max-w-[180px] break-words">{{ \Illuminate\Support\Str::limit($row->excerpt, 70) }}</td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $row->published_at?->translatedFormat('d M Y') ?? '—' }}</td>
+                      <td class="px-gutter-md py-3.5">
+                        <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm font-label text-label-sm {{ $row->published_at ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container' }}">{{ $row->published_at ? 'Terbit' : 'Draf' }}</span>
+                      </td>
+                    @break
+                    @case('pengumuman')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[260px] break-words">
+                        <a href="{{ route('public.pengumuman.show', $row) }}" target="_blank" class="hover:text-light-secondary hover:underline">{{ $row->title }}</a>
+                      </td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant max-w-[180px] break-words">{{ \Illuminate\Support\Str::limit($row->body, 70) }}</td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $row->published_at?->translatedFormat('d M Y') ?? '—' }}</td>
+                      <td class="px-gutter-md py-3.5">
+                        <span class="inline-block whitespace-nowrap px-2 py-0.5 rounded-sm font-label text-label-sm {{ $row->published_at ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container' }}">{{ $row->published_at ? 'Terbit' : 'Draf' }}</span>
+                      </td>
+                    @break
+                    @case('seminar')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[260px] break-words">{{ $row->title }}</td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant">{{ $row->speaker }}</td>
+                      <td class="px-gutter-md py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">{{ $row->degree_level }}</span></td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $row->event_date?->translatedFormat('d M Y • H:i') ?? '—' }}<br><span class="font-body text-body-sm">{{ $row->location }}</span></td>
+                    @break
+                    @case('prodi')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[260px] break-words">
+                        <a href="{{ route('public.program-studi.show', $row) }}" target="_blank" class="hover:text-light-secondary hover:underline">{{ $row->name }}</a>
+                      </td>
+                      <td class="px-gutter-md py-3.5"><span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">{{ $row->degree }}</span></td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant">{{ $row->accreditation ?: '—' }}</td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant max-w-[180px] break-words">{{ \Illuminate\Support\Str::limit($row->summary, 70) }}</td>
+                    @break
+                    @case('fasilitas')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface max-w-[220px] break-words">
+                        <a href="{{ route('public.fasilitas.show', $row) }}" target="_blank" class="hover:text-light-secondary hover:underline">{{ $row->name }}</a>
+                      </td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant max-w-[200px] break-words">{{ \Illuminate\Support\Str::limit($row->description, 70) }}</td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant">
+                        @if ($row->image_url)
+                          <img src="{{ $row->image_url }}" alt="{{ $row->name }}" class="h-10 w-14 rounded object-cover border border-light-outline-variant">
+                        @else
+                          <span class="text-light-on-surface-variant">Tanpa gambar</span>
+                        @endif
+                      </td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $row->updated_at?->translatedFormat('d M Y') }}</td>
+                    @break
+                    @case('pengguna')
+                      <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">{{ $row->name }}</td>
+                      <td class="px-gutter-md py-3.5"><span class="px-2 py-0.5 rounded-sm {{ $row->isAdmin() ? 'bg-light-primary-container text-light-on-primary-container' : 'bg-light-secondary-container text-light-on-secondary-container' }} font-label text-label-sm">{{ ucfirst($row->role) }}</span></td>
+                      <td class="px-gutter-md py-3.5 font-body text-body-sm text-light-on-surface-variant break-all">{{ $row->email }}</td>
+                      <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">{{ $row->created_at?->translatedFormat('d M Y') }}</td>
+                    @break
+                  @endswitch
                   <td class="px-gutter-md py-3.5 text-right">
                     <div class="inline-flex items-center gap-1">
-                      <button type="button" aria-label="Ubah data" class="p-1.5 rounded text-light-primary hover:bg-light-surface-container"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit</span></button>
-                      <button type="button" aria-label="Hapus data" class="p-1.5 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">delete</span></button>
+                      <a href="{{ route($meta['resource'] . '.edit', $row) }}" aria-label="Ubah data" class="p-1.5 rounded text-light-primary hover:bg-light-surface-container">
+                        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit</span>
+                      </a>
+                      @unless ($modul === 'pengguna' && $row->is(auth()->user()))
+                        <form method="POST" action="{{ route($meta['resource'] . '.destroy', $row) }}" onsubmit="return confirm('Hapus entri ini?')">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" aria-label="Hapus data" class="p-1.5 rounded text-light-error hover:bg-light-error-container cursor-pointer">
+                            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">delete</span>
+                          </button>
+                        </form>
+                      @endunless
                     </div>
                   </td>
                 </tr>
-              @endforeach
+              @empty
+                <tr>
+                  <td colspan="{{ count($meta['headers']) }}" class="px-gutter-md py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">Belum ada data yang cocok.</td>
+                </tr>
+              @endforelse
             </tbody>
           </table>
         </div>
+
+        {{ $items->links() }}
       </section>
 
-      <!-- Form Kelola Entri (5 cols) -->
-      <section class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <section id="crud-form" :class="formOpen ? 'flex' : 'hidden lg:flex'" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex-col gap-gutter-md">
         <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-          <h2 id="form-heading" class="font-headline text-headline-md text-light-primary">{{ $current['formTitle'] }}</h2>
-          <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Mode Sunting</span>
+          <h2 class="font-headline text-headline-md text-light-primary">{{ $meta['formTitle'] }}</h2>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $item ? 'Mode Sunting' : 'Mode Baru' }}</span>
         </div>
 
-        <form class="flex flex-col gap-gutter-md" id="crud-form">
-          <label class="flex flex-col gap-gutter-xs">
-            <span id="lbl-field-1" class="font-label text-label-md text-light-on-surface">{{ $current['f1'] }}</span>
-            @if(! empty($current['field1_multiline']))
-              <textarea id="inp-field-1" rows="2" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">{{ $current['v1'] }}</textarea>
-            @else
-              <input id="inp-field-1" type="text" value="{{ $current['v1'] }}" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            @endif
-          </label>
+        @if ($errors->any())
+          <div class="rounded border border-light-error bg-light-error-container text-light-on-error-container p-gutter-md font-body text-body-sm" role="alert">
+            <ul class="list-disc pl-5 flex flex-col gap-1">
+              @foreach ($errors->all() as $message)
+                <li>{{ $message }}</li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
 
-          <div class="grid grid-cols-1 {{ empty($current['field3_full']) ? 'sm:grid-cols-2' : '' }} gap-gutter-md">
+        <form method="POST" action="{{ $item ? route($meta['resource'] . '.update', $item) : route($meta['resource'] . '.store') }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
+          @csrf
+          @if ($item)
+            @method('PUT')
+          @endif
+
+          @foreach ($meta['fields'] as $name => $field)
+            @php
+              $type = $field['type'];
+              $value = in_array($type, ['password'], true) ? null : old($name, $item?->{$name});
+              if ($type === 'datetime-local' && filled($value) && ! $errors->has($name)) {
+                  $value = \Illuminate\Support\Carbon::parse($value)->format('Y-m-d\TH:i');
+              }
+            @endphp
             <label class="flex flex-col gap-gutter-xs">
-              <span id="lbl-field-2" class="font-label text-label-md text-light-on-surface">{{ $current['f2'] }}</span>
-              <input id="inp-field-2" type="text" value="{{ $current['v2'] }}" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span id="lbl-field-3" class="font-label text-label-md text-light-on-surface">{{ $current['f3'] }}</span>
-              @if(! empty($current['field3_multiline']))
-                <textarea id="inp-field-3" rows="2" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">{{ $current['v3'] }}</textarea>
+              <span class="font-label text-label-md text-light-on-surface">{{ $field['label'] }} @if (! empty($field['required']) || ! empty($field['requiredOnCreate']) && ! $item) <span class="text-light-error">*</span> @endif</span>
+              @if ($type === 'textarea')
+                <textarea name="{{ $name }}" rows="{{ $field['rows'] ?? 3 }}" @if (! empty($field['required'])) required @endif class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">{{ $value }}</textarea>
+              @elseif ($type === 'select')
+                <select name="{{ $name }}" @if (! empty($field['required'])) required @endif class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  @foreach ($field['options'] as $optionValue => $optionLabel)
+                    <option value="{{ $optionValue }}" @selected($value === $optionValue)>{{ $optionLabel }}</option>
+                  @endforeach
+                </select>
+              @elseif ($type === 'file')
+                @if ($item && isset($meta['image']) && $meta['image'] === $name)
+                  @php $currentUrl = $item->{$name . '_url'}; @endphp
+                  @if ($currentUrl)
+                    <img src="{{ $currentUrl }}" alt="Pratinjau {{ $field['label'] }}" class="h-24 w-full rounded object-cover border border-light-outline-variant">
+                    <span class="font-mono text-body-sm text-light-on-surface-variant break-all">{{ $item->{$name} }}</span>
+                  @endif
+                @endif
+                <input type="file" name="{{ $name }}" accept="image/jpeg,image/png,image/webp" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
               @else
-                <input id="inp-field-3" type="text" value="{{ $current['v3'] }}" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input type="{{ $type }}" name="{{ $name }}" value="{{ $type === 'password' ? '' : $value }}" @if (! empty($field['required']) || ! empty($field['requiredOnCreate']) && ! $item) required @endif @if ($type === 'password') autocomplete="new-password" @endif class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              @endif
+              @error($name)
+                <span class="font-body text-body-sm text-light-error">{{ $message }}</span>
+              @enderror
+              @if (! empty($field['help']))
+                <span class="font-body text-body-sm text-light-on-surface-variant">{{ $field['help'] }}</span>
               @endif
             </label>
-          </div>
-
-          <label class="flex flex-col gap-gutter-xs">
-            <span id="lbl-field-4" class="font-label text-label-md text-light-on-surface">{{ $current['f4'] }}</span>
-            <textarea id="inp-field-4" rows="4" class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">{{ $current['v4'] }}</textarea>
-          </label>
-
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md text-light-on-surface">Status Publikasi</span>
-            <select class="w-full px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <option>Terbit / Aktif</option>
-              <option>Draf</option>
-              <option>Arsip</option>
-            </select>
-          </label>
+          @endforeach
 
           <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-gutter-sm">
-            <!-- COMPONENT: button-tertiary -->
-            <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="reset" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low cursor-pointer">
-              <span data-design-text-token="label-lg">Atur Ulang</span>
-            </button>
-            <!-- COMPONENT: button-primary -->
-            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary cursor-pointer">
-              <span data-design-text-token="label-lg">Simpan Perubahan</span>
+            @if ($item)
+              <a href="{{ route($meta['resource'] . '.index') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Batal</a>
+            @endif
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary cursor-pointer">
+              <span>{{ $item ? 'Simpan Perubahan' : 'Simpan Data' }}</span>
             </button>
           </div>
         </form>

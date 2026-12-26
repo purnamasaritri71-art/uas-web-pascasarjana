@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasMediaUrl;
+use App\Models\Concerns\SearchesLike;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,13 +13,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['title', 'slug', 'excerpt', 'body', 'thumbnail', 'published_at', 'user_id'])]
 class News extends Model
 {
-    use HasFactory;
+    use HasFactory, HasMediaUrl, SearchesLike;
 
     protected function casts(): array
     {
         return [
             'published_at' => 'datetime',
         ];
+    }
+
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        return $this->mediaUrl($this->thumbnail);
     }
 
     public function getRouteKeyName(): string

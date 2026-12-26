@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasMediaUrl;
+use App\Models\Concerns\SearchesLike;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,13 +19,18 @@ class Seminar extends Model
 
     public const LEVEL_UMUM = 'Umum';
 
-    use HasFactory;
+    use HasFactory, HasMediaUrl, SearchesLike;
 
     protected function casts(): array
     {
         return [
             'event_date' => 'datetime',
         ];
+    }
+
+    public function getPosterUrlAttribute(): ?string
+    {
+        return $this->mediaUrl($this->poster);
     }
 
     public function getRouteKeyName(): string

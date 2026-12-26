@@ -157,28 +157,28 @@ globalThis.tailwind.config = {
           <span>Dashboard</span>
         </a>
         <div class="pt-gutter-sm pb-1 px-3 font-label text-label-sm text-light-on-primary-container uppercase">Kelola Konten &amp; Data</div>
-        <a href="{{ route('admin.kelola-data', ['modul' => 'berita']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul', 'berita') === 'berita') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.news.index') }}" @if(request()->routeIs('admin.news.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">newspaper</span>
           <span>Kelola Berita</span>
         </a>
-        <a href="{{ route('admin.kelola-data', ['modul' => 'pengumuman']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'pengumuman') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.announcements.index') }}" @if(request()->routeIs('admin.announcements.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">campaign</span>
           <span>Kelola Pengumuman</span>
         </a>
-        <a href="{{ route('admin.kelola-data', ['modul' => 'seminar']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'seminar') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.seminars.index') }}" @if(request()->routeIs('admin.seminars.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event_note</span>
           <span>Kelola Jadwal Seminar</span>
         </a>
         @if (auth()->user()?->isAdmin())
-        <a href="{{ route('admin.kelola-data', ['modul' => 'prodi']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'prodi') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.study-programs.index') }}" @if(request()->routeIs('admin.study-programs.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
           <span>Kelola Program Studi</span>
         </a>
-        <a href="{{ route('admin.kelola-data', ['modul' => 'fasilitas']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'fasilitas') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.facilities.index') }}" @if(request()->routeIs('admin.facilities.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">apartment</span>
           <span>Kelola Fasilitas</span>
         </a>
-        <a href="{{ route('admin.kelola-data', ['modul' => 'pengguna']) }}" @if(request()->routeIs('admin.kelola-data') && request()->query('modul') === 'pengguna') aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
+        <a href="{{ route('admin.users.index') }}" @if(request()->routeIs('admin.users.*')) aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-gold-bright border-l-4 border-gold-bright" @else class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary hover:bg-light-primary transition-colors" @endif @click="sidebarOpen = false">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group</span>
           <span>Kelola Pengguna</span>
         </a>

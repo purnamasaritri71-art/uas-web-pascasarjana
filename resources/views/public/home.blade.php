@@ -4,7 +4,6 @@
 
 @section('content')
   <main class="flex-1">
-    <!-- 1. Hero Section -->
     <section class="relative bg-light-primary text-light-on-primary overflow-hidden">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-7 flex flex-col gap-gutter-md">
@@ -30,16 +29,16 @@
 
           <div class="grid grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-light-outline mt-gutter-sm">
             <div>
-              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">14</div>
+              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">{{ $totalStudyPrograms }}</div>
               <div class="font-body text-body-sm text-light-on-primary-container">Program S2 &amp; S3</div>
             </div>
             <div>
-              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">1.840</div>
-              <div class="font-body text-body-sm text-light-on-primary-container">Mahasiswa Aktif</div>
+              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">{{ $s2Count }}</div>
+              <div class="font-body text-body-sm text-light-on-primary-container">Magister (S2)</div>
             </div>
             <div>
-              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">128</div>
-              <div class="font-body text-body-sm text-light-on-primary-container">Dosen &amp; Promotor</div>
+              <div class="font-headline text-headline-lg text-gold-bright tabular-nums">{{ $s3Count }}</div>
+              <div class="font-body text-body-sm text-light-on-primary-container">Doktor (S3)</div>
             </div>
           </div>
         </div>
@@ -57,7 +56,6 @@
       </div>
     </section>
 
-    <!-- 2. Sambutan Pimpinan Sekolah Pascasarjana -->
     <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-4">
@@ -90,10 +88,9 @@
         </div>
       </div>
     </section>
-    <!-- 3. Berita Terbaru & Pengumuman Resmi -->
+
     <section class="bg-light-surface">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-        <!-- Berita Terbaru (8 cols) -->
         <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div>
@@ -107,41 +104,30 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-              <img src="https://picsum.photos/seed/berita-wisuda/640/360" alt="Prosesi wisuda doktor di aula Universitas Nusantara" class="w-full h-48 object-cover" width="640" height="360">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Akademik</span>
-                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Wisuda Pascasarjana Periode IV Kukuhkan 12 Doktor Baru</h3>
-                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">22 Desember 2026</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant pt-1" data-design-text-token="body-md">Sekolah Pascasarjana melepas 186 lulusan Magister dan Doktor yang siap berkontribusi di bidang keilmuan dan pembangunan.</p>
+            @forelse ($news as $article)
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+                @if ($article->thumbnail_url)
+                  <img src="{{ $article->thumbnail_url }}" alt="{{ $article->title }}" class="w-full h-48 object-cover" width="640" height="360">
+                @endif
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Berita</span>
+                    <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">{{ $article->title }}</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">{{ $article->published_at?->translatedFormat('d F Y') }}</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant pt-1" data-design-text-token="body-md">{{ \Illuminate\Support\Str::limit($article->excerpt, 140) }}</p>
+                  </div>
+                  <a href="{{ route('public.berita.show', $article) }}" class="font-label text-label-lg text-light-primary hover:text-light-secondary pt-2 inline-flex items-center gap-1">
+                    <span>Baca Selengkapnya</span>
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                  </a>
                 </div>
-                <a href="{{ route('berita-pengumuman') }}" class="font-label text-label-lg text-light-primary hover:text-light-secondary pt-2 inline-flex items-center gap-1">
-                  <span>Baca Selengkapnya</span>
-                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
-                </a>
-              </div>
-            </article>
-
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-              <img src="https://picsum.photos/seed/berita-riset/640/360" alt="Peneliti pascasarjana berdiskusi di laboratorium riset" class="w-full h-48 object-cover" width="640" height="360">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
-                <div class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Kerja Sama</span>
-                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Akses Jurnal Internasional Terindeks Diperluas untuk S2 &amp; S3</h3>
-                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">18 Desember 2026</p>
-                  <p class="font-body text-body-md text-light-on-surface-variant pt-1" data-design-text-token="body-md">Perpustakaan Pascasarjana menambah 12 pangkalan data ilmiah bereputasi guna mendukung publikasi tesis dan disertasi.</p>
-                </div>
-                <a href="{{ route('berita-pengumuman') }}" class="font-label text-label-lg text-light-primary hover:text-light-secondary pt-2 inline-flex items-center gap-1">
-                  <span>Baca Selengkapnya</span>
-                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
-                </a>
-              </div>
-            </article>
+              </article>
+            @empty
+              <p class="font-body text-body-md text-light-on-surface-variant">Belum ada berita terbit.</p>
+            @endforelse
           </div>
         </div>
 
-        <!-- Pengumuman Resmi (4 cols) -->
         <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
           <div class="flex items-end justify-between gap-gutter-sm">
             <div>
@@ -152,30 +138,19 @@
           </div>
 
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant shadow-sm">
-            <a href="{{ route('berita-pengumuman') }}" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-mono-md text-light-secondary tabular-nums">24 Des 2026</span>
-                <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Penting</span>
-              </div>
-              <h3 class="font-label text-label-lg text-light-on-surface">Pendaftaran Yudisium Periode Februari 2027 Dibuka</h3>
-            </a>
-            <a href="{{ route('berita-pengumuman') }}" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
-              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">20 Des 2026</span>
-              <h3 class="font-label text-label-lg text-light-on-surface">Jadwal Heregistrasi &amp; Pengisian KRS Semester Genap</h3>
-            </a>
-            <a href="{{ route('berita-pengumuman') }}" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
-              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">15 Des 2026</span>
-              <h3 class="font-label text-label-lg text-light-on-surface">Pembukaan Hibah Riset Disertasi &amp; Tesis Tahun Anggaran 2027</h3>
-            </a>
-            <a href="{{ route('berita-pengumuman') }}" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
-              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">10 Des 2026</span>
-              <h3 class="font-label text-label-lg text-light-on-surface">Pedoman Unggah Mandiri Karya Ilmiah ke E-Repository</h3>
-            </a>
+            @forelse ($announcements as $announcement)
+              <a href="{{ route('public.pengumuman.show', $announcement) }}" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">{{ $announcement->published_at?->translatedFormat('d M Y') }}</span>
+                <h3 class="font-label text-label-lg text-light-on-surface">{{ $announcement->title }}</h3>
+              </a>
+            @empty
+              <p class="p-gutter-md font-body text-body-md text-light-on-surface-variant">Belum ada pengumuman terbit.</p>
+            @endforelse
           </div>
         </aside>
       </div>
     </section>
-    <!-- 4. Program Studi S2 & S3 -->
+
     <section class="bg-light-surface-container-low border-y border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
@@ -191,77 +166,30 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">S2</span>
-                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Unggul</span>
+          @forelse ($studyPrograms as $program)
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">{{ $program->degree }}</span>
+                  <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $program->accreditation ?: 'Terakreditasi' }}</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface pt-gutter-xs">{{ $program->name }}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">{{ \Illuminate\Support\Str::limit($program->summary, 110) }}</p>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface pt-gutter-xs">Magister Manajemen Pendidikan</h3>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Fokus pada kepemimpinan lembaga pendidikan, kebijakan, dan inovasi tata kelola akademik.</p>
-            </div>
-            <div class="px-gutter-lg pb-gutter-lg">
-              <a href="{{ route('program-studi-fasilitas') }}" class="font-label text-label-md text-light-primary hover:text-light-secondary inline-flex items-center gap-1">
-                <span>Detail Program</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-              </a>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">S3</span>
-                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Unggul</span>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <a href="{{ route('public.program-studi.show', $program) }}" class="font-label text-label-md text-light-primary hover:text-light-secondary inline-flex items-center gap-1">
+                  <span>Detail Program</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                </a>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface pt-gutter-xs">Doktor Ilmu Pendidikan</h3>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Riset mendalam tentang teori pendidikan, evaluasi program, dan pengembangan kebijakan.</p>
-            </div>
-            <div class="px-gutter-lg pb-gutter-lg">
-              <a href="{{ route('program-studi-fasilitas') }}" class="font-label text-label-md text-light-primary hover:text-light-secondary inline-flex items-center gap-1">
-                <span>Detail Program</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-              </a>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">S2</span>
-                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Baik Sekali</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface pt-gutter-xs">Magister Teknik Lingkungan</h3>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Pengembangan solusi rekayasa berkelanjutan untuk pengelolaan lingkungan dan sumber daya.</p>
-            </div>
-            <div class="px-gutter-lg pb-gutter-lg">
-              <a href="{{ route('program-studi-fasilitas') }}" class="font-label text-label-md text-light-primary hover:text-light-secondary inline-flex items-center gap-1">
-                <span>Detail Program</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-              </a>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">S3</span>
-                <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Unggul</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface pt-gutter-xs">Doktor Studi Pembangunan</h3>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Kajian lintas disiplin mengenai pembangunan wilayah, kebijakan publik, dan ekonomi berkelanjutan.</p>
-            </div>
-            <div class="px-gutter-lg pb-gutter-lg">
-              <a href="{{ route('program-studi-fasilitas') }}" class="font-label text-label-md text-light-primary hover:text-light-secondary inline-flex items-center gap-1">
-                <span>Detail Program</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-              </a>
-            </div>
-          </article>
+            </article>
+          @empty
+            <p class="font-body text-body-md text-light-on-surface-variant">Belum ada data program studi.</p>
+          @endforelse
         </div>
       </div>
     </section>
-    <!-- 5. Fasilitas Pendukung Riset & Perkuliahan -->
+
     <section class="bg-light-surface">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
@@ -276,34 +204,27 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <img src="https://picsum.photos/seed/fasilitas-perpustakaan/640/400" alt="Ruang baca perpustakaan pascasarjana dengan koleksi jurnal" class="w-full h-48 object-cover" width="640" height="400">
-            <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Perpustakaan &amp; Ruang Baca</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant">Koleksi tesis, disertasi, dan jurnal internasional dengan ruang baca tenang untuk mahasiswa S2/S3.</p>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <img src="https://picsum.photos/seed/fasilitas-lab/640/400" alt="Laboratorium riset pascasarjana dengan peralatan modern" class="w-full h-48 object-cover" width="640" height="400">
-            <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Laboratorium Riset Terpadu</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant">Fasilitas laboratorium lintas bidang untuk mendukung eksperimen, analisis data, dan publikasi ilmiah.</p>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
-            <img src="https://picsum.photos/seed/fasilitas-aula/640/400" alt="Ruang sidang terbuka pascasarjana" class="w-full h-48 object-cover" width="640" height="400">
-            <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Auditorium &amp; Ruang Sidang</h3>
-              <p class="font-body text-body-md text-light-on-surface-variant">Ruang ujian terbuka promosi doktor berkapasitas 180 kursi dengan sistem konferensi hibrida.</p>
-            </div>
-          </article>
+          @forelse ($facilities as $facility)
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col">
+              @if ($facility->image_url)
+                <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" class="w-full h-48 object-cover" width="640" height="400">
+              @endif
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+                <h3 class="font-headline text-headline-sm text-light-on-surface">{{ $facility->name }}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">{{ \Illuminate\Support\Str::limit($facility->description, 150) }}</p>
+                <a href="{{ route('public.fasilitas.show', $facility) }}" class="font-label text-label-md text-light-primary hover:text-light-secondary pt-1 inline-flex items-center gap-1">
+                  <span>Detail Fasilitas</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                </a>
+              </div>
+            </article>
+          @empty
+            <p class="font-body text-body-md text-light-on-surface-variant">Belum ada data fasilitas.</p>
+          @endforelse
         </div>
       </div>
     </section>
 
-    <!-- 6. Sorotan Jadwal Seminar -->
     <section class="bg-light-surface-container-low border-t border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
@@ -320,66 +241,28 @@
           <table class="w-full text-left border-collapse min-w-[700px]">
             <thead class="bg-light-primary-container text-light-on-primary">
               <tr>
-                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md">
-                  <span data-design-text-token="label-md">Tanggal &amp; Waktu</span>
-                </th>
-                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md">
-                  <span data-design-text-token="label-md">Jenis Seminar</span>
-                </th>
-                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md">
-                  <span data-design-text-token="label-md">Mahasiswa &amp; Judul Penelitian</span>
-                </th>
-                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md">
-                  <span data-design-text-token="label-md">Ruangan</span>
-                </th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md"><span data-design-text-token="label-md">Tanggal &amp; Waktu</span></th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md"><span data-design-text-token="label-md">Jenjang</span></th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md"><span data-design-text-token="label-md">Pembicara &amp; Judul Seminar</span></th>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md"><span data-design-text-token="label-md">Ruangan</span></th>
               </tr>
             </thead>
             <tbody class="divide-y divide-light-outline-variant">
-              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                <td class="px-gutter-md py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                  <span data-design-text-token="mono-md">24 Des 2026 — 09.00 WIB</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Promosi Doktor (S3)</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <div class="font-label text-label-lg text-light-on-surface">Raka Pratama, M.Si.</div>
-                  <div class="font-body text-body-sm text-light-on-surface-variant">Model Ketahanan Ekosistem Pesisir Berbasis Tata Kelola Kolaboratif</div>
-                </td>
-                <td class="px-gutter-md py-4 font-body text-body-md text-light-on-surface-variant">
-                  <span data-design-text-token="body-md">Auditorium Lt. 3</span>
-                </td>
-              </tr>
-              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                <td class="px-gutter-md py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                  <span data-design-text-token="mono-md">26 Des 2026 — 13.00 WIB</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Seminar Hasil (S2)</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <div class="font-label text-label-lg text-light-on-surface">Siti Rahmawati, S.Pd.</div>
-                  <div class="font-body text-body-sm text-light-on-surface-variant">Evaluasi Transformasi Digital Manajemen Sekolah Menengah</div>
-                </td>
-                <td class="px-gutter-md py-4 font-body text-body-md text-light-on-surface-variant">
-                  <span data-design-text-token="body-md">Ruang Sidang 204</span>
-                </td>
-              </tr>
-              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                <td class="px-gutter-md py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                  <span data-design-text-token="mono-md">29 Des 2026 — 10.00 WIB</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Seminar Proposal (S3)</span>
-                </td>
-                <td class="px-gutter-md py-4">
-                  <div class="font-label text-label-lg text-light-on-surface">Drs. Agus Setiawan, M.M.</div>
-                  <div class="font-body text-body-sm text-light-on-surface-variant">Dinamika Ekonomi Sirkular pada Kawasan Industri Menengah</div>
-                </td>
-                <td class="px-gutter-md py-4 font-body text-body-md text-light-on-surface-variant">
-                  <span data-design-text-token="body-md">Ruang Sidang 102</span>
-                </td>
-              </tr>
+              @forelse ($seminars as $seminar)
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-4 font-mono text-mono-md text-light-on-surface tabular-nums">{{ $seminar->event_date?->translatedFormat('d M Y — H:i') ?? '—' }}</td>
+                  <td class="px-gutter-md py-4"><span class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{{ $seminar->degree_level }}</span></td>
+                  <td class="px-gutter-md py-4">
+                    <div class="font-label text-label-lg text-light-on-surface">{{ $seminar->speaker }}</div>
+                    <a href="{{ route('public.seminar.show', $seminar) }}" class="font-body text-body-sm text-light-primary hover:underline">{{ $seminar->title }}</a>
+                  </td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-light-on-surface-variant">{{ $seminar->location }}</td>
+                </tr>
+              @empty
+                <tr>
+                  <td colspan="4" class="px-gutter-md py-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">Belum ada jadwal seminar.</td>
+                </tr>
+              @endforelse
             </tbody>
           </table>
         </div>
