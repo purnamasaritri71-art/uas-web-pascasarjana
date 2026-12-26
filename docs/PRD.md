@@ -17,7 +17,6 @@ Portal resmi Sekolah Pascasarjana sebagai pusat informasi akademik, profil progr
 - Modul Khusus - Jadwal Seminar & Info S2/S3 (`seminars`): Daftar jadwal seminar (seminar proposal, hasil, kuliah umum, dll) dengan filter jenjang/status serta halaman detail seminar.
 
 ## 4. Fitur Admin
-* Login & logout (tanpa registrasi publik, dengan pembatasan percobaan login).
 * Dashboard ringkasan konten.
 * CRUD Berita (`news`) & Pengumuman (`announcements`).
 * CRUD Modul Khusus Jadwal Seminar (`seminars`).
@@ -34,8 +33,8 @@ Portal resmi Sekolah Pascasarjana sebagai pusat informasi akademik, profil progr
 - `users`: `id`, `name`, `email`, `password`, `role` (`admin`/ `editor`), timestamps.
 - `news`: `id`, `title`, `slug` (unik), `excerpt`, `body`, `thumbnail`, `published_at`, `user_id`, timestamps.
 - `announcements`: `id`, `title`, `slug` (unik), `body`, `published_at`, `user_id`, timestamps.
-- `study_programs`: `id`, `name`, `slug` (unik), `degree` (`S2`/ `S3`), `accreditation`, `summary`, `requirements`, `image`, timestamps.
-- `facilities`: `id`, `name`, `slug` (unik), `description`, `image`, timestamps.
+- `study_programs`: `id`, `name`, `slug` (unik), `degree` (`S2`/ `S3`), `accreditation`, `summary`, `user_id`, `requirements`, `image`, timestamps.
+- `facilities`: `id`, `name`, `slug` (unik), `description`, `image`, `user_id`, timestamps.
 - `seminars` (Modul Khusus): `id`, `title`, `slug` (unik), `speaker`, `degree_level` (`S2` / `S3` / `Umum`), `event_date`, `location`, `poster`, `summary`, `user_id`, timestamps.
 
 ## 7. Kebutuhan Non-Fungsional
@@ -52,4 +51,3 @@ Portal resmi Sekolah Pascasarjana sebagai pusat informasi akademik, profil progr
 * Feature test lulus (`php artisan test`, minimal 5 test), termasuk pembuktian `editor` mendapat **403** saat mengakses manajemen pengguna.
 * Tampilan rapi di lebar **360 px** dan **1366 px**.
 * Database berjalan di PostgreSQL Supabase (Data API nonaktif), unggahan gambar di Supabase Storage, dan aplikasi dapat diakses di URL Vercel.
-* Feature test lulus (`php artisan test`, minimal 5 test, termasuk `editor` mendapat **403** saat membuka manajemen pengguna).
