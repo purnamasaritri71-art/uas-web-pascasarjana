@@ -16,6 +16,6 @@ trait HasMediaUrl
             return $path;
         }
 
-        return Storage::disk(config('filesystems.default'))->url($path);
+        return Storage::disk('s3')->url(ltrim($path, '/'));
     }
 }
