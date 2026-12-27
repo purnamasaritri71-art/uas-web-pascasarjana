@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 abstract class BaseModuleController extends Controller
@@ -44,23 +45,38 @@ abstract class BaseModuleController extends Controller
 
     protected function syncMedia(?UploadedFile $file, ?string $currentPath, string $directory): ?string
     {
-        $disk = Storage::disk(config('filesystems.default'));
-
         if ($file === null) {
             return $currentPath;
         }
 
         if ($currentPath !== null && $currentPath !== '') {
-            $disk->delete($currentPath);
+            $this->deleteMedia($currentPath);
         }
 
-        return $disk->putFile($directory, $file, 'public') ?: null;
+        try {
+            return Storage::disk(config('filesystems.default'))
+                ->putFile($directory, $file, 'public') ?: null;
+        } catch (\Throwable $e) {
+            Log::warning('Upload media gagal: '.$e->getMessage(), ['directory' => $directory]);
+
+            return $currentPath;
+        }
     }
 
     protected function deleteMedia(?string $path): void
     {
-        if ($path !== null && $path !== '') {
-            Storage::disk(config('filesystems.default'))->delete($path);
+        if ($path === null || $path === '') {
+            return;
+        }
+
+        $disk = Storage::disk(config('filesystems.default'));
+
+        try {
+            if ($disk->exists($path)) {
+                $disk->delete($path);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Hapus media gagal: '.$e->getMessage(), ['path' => $path]);
         }
     }
 }
