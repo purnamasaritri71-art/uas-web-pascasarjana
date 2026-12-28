@@ -117,6 +117,10 @@ class NewsController extends Controller
             $payload['status'] = 'published';
         }
 
+        if (Schema::hasColumn($table, 'is_published') && ! array_key_exists('is_published', $payload)) {
+            $payload['is_published'] = true;
+        }
+
         if (Schema::hasColumn($table, 'created_at')) {
             $payload['created_at'] = now();
         }
@@ -124,7 +128,16 @@ class NewsController extends Controller
             $payload['updated_at'] = now();
         }
 
-        DB::table($table)->insert($payload);
+        try {
+            DB::table($table)->insert($payload);
+        } catch (\Throwable $e) {
+            if (str_contains($e->getMessage(), '23502') && Schema::hasColumn($table, 'id') && ! array_key_exists('id', $payload)) {
+                $payload['id'] = ((int) DB::table($table)->max('id')) + 1;
+                DB::table($table)->insert($payload);
+            } else {
+                throw $e;
+            }
+        }
 
         return redirect('/admin/news')->with('success', 'Berita berhasil ditambahkan.');
     }
