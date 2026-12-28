@@ -14,6 +14,8 @@ class NewsController extends Controller
         $table = $this->resolveNewsTable();
         $items = collect();
         $search = (string) $request->query('q', '');
+        $modul = 'berita';
+        $item = null;
 
         if ($table) {
             $query = DB::table($table);
@@ -48,7 +50,7 @@ class NewsController extends Controller
         ]);
 
         if ($view) {
-            return view($view, compact('items', 'meta', 'search'));
+            return view($view, compact('items', 'meta', 'search', 'modul', 'item'));
         }
 
         return response()->json([
@@ -62,6 +64,8 @@ class NewsController extends Controller
     {
         $meta = $this->buildMeta('create');
         $search = '';
+        $modul = 'berita';
+        $item = null;
 
         $view = $this->resolveView([
             'admin.news.create',
@@ -71,7 +75,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view, compact('meta', 'search'));
+        return view($view, compact('meta', 'search', 'modul', 'item'));
     }
 
     public function store(Request $request)
@@ -115,6 +119,7 @@ class NewsController extends Controller
 
         $meta = $this->buildMeta('edit');
         $search = '';
+        $modul = 'berita';
 
         $view = $this->resolveView([
             'admin.news.edit',
@@ -124,7 +129,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view, compact('item', 'meta', 'search'));
+        return view($view, compact('item', 'meta', 'search', 'modul'));
     }
 
     public function update(Request $request, $id)
@@ -167,6 +172,8 @@ class NewsController extends Controller
 
     private function buildMeta(string $mode): array
     {
+        $headers = ['Judul', 'Tanggal', 'Aksi'];
+
         return match ($mode) {
             'create' => [
                 'title' => 'Tambah Berita',
@@ -174,6 +181,7 @@ class NewsController extends Controller
                 'button' => 'Simpan Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
+                'headers' => $headers,
             ],
             'edit' => [
                 'title' => 'Edit Berita',
@@ -181,6 +189,7 @@ class NewsController extends Controller
                 'button' => 'Update Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
+                'headers' => $headers,
             ],
             default => [
                 'title' => 'Kelola Berita',
@@ -188,6 +197,7 @@ class NewsController extends Controller
                 'button' => 'Tambah Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
+                'headers' => $headers,
             ],
         };
     }
