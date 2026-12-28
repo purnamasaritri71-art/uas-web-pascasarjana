@@ -88,7 +88,7 @@ class NewsController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
-            'body' => ['nullable', 'string'],
+            'body' => ['required', 'string'],
             'published_at' => ['nullable', 'date'],
             'thumbnail' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
@@ -196,7 +196,7 @@ class NewsController extends Controller
         $fields = [
             'title' => ['label' => 'Judul Berita', 'type' => 'text', 'required' => true],
             'excerpt' => ['label' => 'Ringkasan', 'type' => 'textarea', 'rows' => 2],
-            'body' => ['label' => 'Isi Berita', 'type' => 'textarea', 'rows' => 5],
+            'body' => ['label' => 'Isi Berita', 'type' => 'textarea', 'rows' => 5, 'required' => true],
             'published_at' => ['label' => 'Tanggal Terbit', 'type' => 'datetime-local'],
             'thumbnail' => ['label' => 'Thumbnail', 'type' => 'file', 'required' => true],
         ];
