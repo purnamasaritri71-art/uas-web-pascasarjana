@@ -28,10 +28,7 @@ class NewsController extends Controller
             $items = $query->paginate(15)->withQueryString();
         }
 
-        $meta = [
-            'title' => 'Kelola Berita',
-            'section' => 'berita',
-        ];
+        $meta = $this->buildMeta('index');
 
         $view = $this->resolveView([
             'admin.news.index',
@@ -52,10 +49,7 @@ class NewsController extends Controller
 
     public function create()
     {
-        $meta = [
-            'title' => 'Tambah Berita',
-            'section' => 'berita',
-        ];
+        $meta = $this->buildMeta('create');
 
         $view = $this->resolveView([
             'admin.news.create',
@@ -107,10 +101,7 @@ class NewsController extends Controller
         $item = DB::table($table)->where('id', $id)->first();
         abort_unless($item, 404);
 
-        $meta = [
-            'title' => 'Edit Berita',
-            'section' => 'berita',
-        ];
+        $meta = $this->buildMeta('edit');
 
         $view = $this->resolveView([
             'admin.news.edit',
@@ -159,6 +150,30 @@ class NewsController extends Controller
         DB::table($table)->where('id', $id)->delete();
 
         return redirect('/admin/news')->with('success', 'Berita berhasil dihapus.');
+    }
+
+    private function buildMeta(string $mode): array
+    {
+        return match ($mode) {
+            'create' => [
+                'title' => 'Tambah Berita',
+                'desc' => 'Buat berita baru untuk portal.',
+                'button' => 'Simpan Berita',
+                'section' => 'berita',
+            ],
+            'edit' => [
+                'title' => 'Edit Berita',
+                'desc' => 'Perbarui isi atau gambar berita.',
+                'button' => 'Update Berita',
+                'section' => 'berita',
+            ],
+            default => [
+                'title' => 'Kelola Berita',
+                'desc' => 'Tambah, ubah, dan hapus data berita.',
+                'button' => 'Tambah Berita',
+                'section' => 'berita',
+            ],
+        };
     }
 
     private function resolveNewsTable(): ?string
