@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class NewsController extends Controller
@@ -89,15 +90,20 @@ class NewsController extends Controller
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
             'published_at' => ['nullable', 'date'],
-            'thumbnail' => ['nullable', 'string', 'max:500'],
-            'thumbnail_url' => ['nullable', 'string', 'max:500'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $payload = [];
-        foreach (['title', 'excerpt', 'body', 'published_at', 'thumbnail', 'thumbnail_url'] as $col) {
+        foreach (['title', 'excerpt', 'body', 'published_at'] as $col) {
             if (array_key_exists($col, $data) && Schema::hasColumn($table, $col)) {
                 $payload[$col] = $data[$col];
             }
+        }
+
+        if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
+            $disk = config('filesystems.default') === 'local' ? 'public' : config('filesystems.default');
+            $path = $request->file('thumbnail')->store('news', $disk);
+            $payload['thumbnail'] = Storage::disk($disk)->url($path);
         }
 
         if (Schema::hasColumn($table, 'slug') && empty($payload['slug'])) {
@@ -149,15 +155,20 @@ class NewsController extends Controller
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
             'published_at' => ['nullable', 'date'],
-            'thumbnail' => ['nullable', 'string', 'max:500'],
-            'thumbnail_url' => ['nullable', 'string', 'max:500'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $payload = [];
-        foreach (['title', 'excerpt', 'body', 'published_at', 'thumbnail', 'thumbnail_url'] as $col) {
+        foreach (['title', 'excerpt', 'body', 'published_at'] as $col) {
             if (array_key_exists($col, $data) && Schema::hasColumn($table, $col)) {
                 $payload[$col] = $data[$col];
             }
+        }
+
+        if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
+            $disk = config('filesystems.default') === 'local' ? 'public' : config('filesystems.default');
+            $path = $request->file('thumbnail')->store('news', $disk);
+            $payload['thumbnail'] = Storage::disk($disk)->url($path);
         }
 
         if (Schema::hasColumn($table, 'updated_at')) {
@@ -187,7 +198,7 @@ class NewsController extends Controller
             'excerpt' => ['label' => 'Ringkasan', 'type' => 'textarea', 'rows' => 2],
             'body' => ['label' => 'Isi Berita', 'type' => 'textarea', 'rows' => 5],
             'published_at' => ['label' => 'Tanggal Terbit', 'type' => 'datetime-local'],
-            'thumbnail_url' => ['label' => 'URL Thumbnail', 'type' => 'text'],
+            'thumbnail' => ['label' => 'Thumbnail', 'type' => 'file'],
         ];
 
         return match ($mode) {
