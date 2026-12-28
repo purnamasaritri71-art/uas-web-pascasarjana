@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -189,21 +190,34 @@ class NewsController extends Controller
     private function storeThumbnail(Request $request): string
     {
         $file = $request->file('thumbnail');
-        $defaultDisk = config('filesystems.default');
-        $disk = $defaultDisk === 'local'
-            ? (config('filesystems.disks.supabase') ? 'supabase' : (config('filesystems.disks.s3') ? 's3' : 'public'))
-            : $defaultDisk;
-
         $ext = $file->extension() ?: 'jpg';
-        $filename = Str::random(32) . '.' . $ext;
+        $path = 'news/' . Str::random(32) . '.' . $ext;
 
-        if (in_array($disk, ['supabase', 's3'], true)) {
-            $path = $file->storePubliclyAs('news', $filename, $disk);
-        } else {
-            $path = $file->storeAs('news', $filename, $disk);
+        $supabaseUrl = rtrim((string) env('SUPABASE_URL'), '/');
+        $serviceKey = (string) (env('SUPABASE_SERVICE_ROLE_KEY') ?: env('SUPABASE_KEY'));
+        $bucket = (string) (env('SUPABASE_BUCKET') ?: 'portal');
+
+        if ($supabaseUrl !== '' && $serviceKey !== '') {
+            $mime = $file->getMimeType() ?: 'image/jpeg';
+            $response = Http::withHeaders([
+                'Authorization' => 'Bearer ' . $serviceKey,
+                'apikey' => $serviceKey,
+                'Content-Type' => $mime,
+                'x-upsert' => 'true',
+            ])->withBody(file_get_contents($file->getRealPath()), $mime)
+                ->post("{$supabaseUrl}/storage/v1/object/{$bucket}/{$path}");
+
+            if ($response->successful()) {
+                return "{$supabaseUrl}/storage/v1/object/public/{$bucket}/{$path}";
+            }
+
+            throw new \RuntimeException('Gagal upload ke Supabase: ' . $response->body());
         }
 
-        return Storage::disk($disk)->url($path);
+        $disk = config('filesystems.default') === 'local' ? 'public' : config('filesystems.default');
+        $stored = $file->storeAs('news', basename($path), $disk);
+
+        return Storage::disk($disk)->url($stored);
     }
 
     private function buildMeta(string $mode): array
