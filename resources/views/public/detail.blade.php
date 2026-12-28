@@ -5,13 +5,29 @@
 @section('content')
 @php
     $displayTitle = $item->title ?? $item->name;
-    $imageField = match ($section) {
-        'berita' => 'thumbnail_url',
-        'program-studi', 'fasilitas' => 'image_url',
-        'seminar' => 'poster_url',
+    $rawImage = match ($section) {
+        'berita' => $item->thumbnail_url,
+        'program-studi', 'fasilitas' => $item->image_url,
+        'seminar' => $item->poster_url,
         default => null,
     };
-    $imageUrl = $imageField ? $item->{$imageField} : null;
+
+    $supabaseUrl = rtrim((string) config('services.supabase.url', env('SUPABASE_URL', '')), '/');
+    $bucket = trim((string) env('SUPABASE_BUCKET', 'portal'), '/');
+
+    $imageUrl = null;
+    if ($rawImage) {
+        if (\Illuminate\Support\Str::startsWith($rawImage, ['http://', 'https://'])) {
+            $imageUrl = $rawImage;
+        } elseif ($supabaseUrl !== '') {
+            $path = ltrim($rawImage, '/');
+            if (! \Illuminate\Support\Str::startsWith($path, 'storage/v1/object/public/')) {
+                $path = 'storage/v1/object/public/' . $bucket . '/' . $path;
+            }
+            $imageUrl = $supabaseUrl . '/' . $path;
+        }
+    }
+
     $backRoute = match ($section) {
         'berita', 'pengumuman' => route('berita-pengumuman'),
         'program-studi', 'fasilitas' => route('program-studi-fasilitas'),
