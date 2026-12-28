@@ -28,6 +28,11 @@ class NewsController extends Controller
             $items = $query->paginate(15)->withQueryString();
         }
 
+        $meta = [
+            'title' => 'Kelola Berita',
+            'section' => 'berita',
+        ];
+
         $view = $this->resolveView([
             'admin.news.index',
             'admin.berita.index',
@@ -35,7 +40,7 @@ class NewsController extends Controller
         ]);
 
         if ($view) {
-            return view($view, compact('items'));
+            return view($view, compact('items', 'meta'));
         }
 
         return response()->json([
@@ -47,6 +52,11 @@ class NewsController extends Controller
 
     public function create()
     {
+        $meta = [
+            'title' => 'Tambah Berita',
+            'section' => 'berita',
+        ];
+
         $view = $this->resolveView([
             'admin.news.create',
             'admin.berita.create',
@@ -55,7 +65,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view);
+        return view($view, compact('meta'));
     }
 
     public function store(Request $request)
@@ -97,6 +107,11 @@ class NewsController extends Controller
         $item = DB::table($table)->where('id', $id)->first();
         abort_unless($item, 404);
 
+        $meta = [
+            'title' => 'Edit Berita',
+            'section' => 'berita',
+        ];
+
         $view = $this->resolveView([
             'admin.news.edit',
             'admin.berita.edit',
@@ -105,7 +120,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view, compact('item'));
+        return view($view, compact('item', 'meta'));
     }
 
     public function update(Request $request, $id)
