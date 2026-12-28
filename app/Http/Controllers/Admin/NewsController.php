@@ -13,9 +13,20 @@ class NewsController extends Controller
     {
         $table = $this->resolveNewsTable();
         $items = collect();
+        $search = (string) $request->query('q', '');
 
         if ($table) {
             $query = DB::table($table);
+
+            if ($search !== '') {
+                $query->where(function ($q) use ($table, $search) {
+                    foreach (['title', 'body', 'slug'] as $col) {
+                        if (Schema::hasColumn($table, $col)) {
+                            $q->orWhere($col, 'like', '%' . $search . '%');
+                        }
+                    }
+                });
+            }
 
             if (Schema::hasColumn($table, 'published_at')) {
                 $query->orderByDesc('published_at');
@@ -37,7 +48,7 @@ class NewsController extends Controller
         ]);
 
         if ($view) {
-            return view($view, compact('items', 'meta'));
+            return view($view, compact('items', 'meta', 'search'));
         }
 
         return response()->json([
@@ -50,6 +61,7 @@ class NewsController extends Controller
     public function create()
     {
         $meta = $this->buildMeta('create');
+        $search = '';
 
         $view = $this->resolveView([
             'admin.news.create',
@@ -59,7 +71,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view, compact('meta'));
+        return view($view, compact('meta', 'search'));
     }
 
     public function store(Request $request)
@@ -102,6 +114,7 @@ class NewsController extends Controller
         abort_unless($item, 404);
 
         $meta = $this->buildMeta('edit');
+        $search = '';
 
         $view = $this->resolveView([
             'admin.news.edit',
@@ -111,7 +124,7 @@ class NewsController extends Controller
 
         abort_unless($view, 404);
 
-        return view($view, compact('item', 'meta'));
+        return view($view, compact('item', 'meta', 'search'));
     }
 
     public function update(Request $request, $id)
@@ -160,18 +173,21 @@ class NewsController extends Controller
                 'desc' => 'Buat berita baru untuk portal.',
                 'button' => 'Simpan Berita',
                 'section' => 'berita',
+                'resource' => 'admin.news',
             ],
             'edit' => [
                 'title' => 'Edit Berita',
                 'desc' => 'Perbarui isi atau gambar berita.',
                 'button' => 'Update Berita',
                 'section' => 'berita',
+                'resource' => 'admin.news',
             ],
             default => [
                 'title' => 'Kelola Berita',
                 'desc' => 'Tambah, ubah, dan hapus data berita.',
                 'button' => 'Tambah Berita',
                 'section' => 'berita',
+                'resource' => 'admin.news',
             ],
         };
     }
