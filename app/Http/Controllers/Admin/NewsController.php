@@ -101,9 +101,7 @@ class NewsController extends Controller
         }
 
         if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
-            $disk = config('filesystems.default') === 'local' ? 'public' : config('filesystems.default');
-            $path = $request->file('thumbnail')->store('news', $disk);
-            $payload['thumbnail'] = Storage::disk($disk)->url($path);
+            $payload['thumbnail'] = $this->storeThumbnail($request);
         }
 
         if (Schema::hasColumn($table, 'slug') && empty($payload['slug'])) {
@@ -166,9 +164,7 @@ class NewsController extends Controller
         }
 
         if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
-            $disk = config('filesystems.default') === 'local' ? 'public' : config('filesystems.default');
-            $path = $request->file('thumbnail')->store('news', $disk);
-            $payload['thumbnail'] = Storage::disk($disk)->url($path);
+            $payload['thumbnail'] = $this->storeThumbnail($request);
         }
 
         if (Schema::hasColumn($table, 'updated_at')) {
@@ -188,6 +184,26 @@ class NewsController extends Controller
         DB::table($table)->where('id', $id)->delete();
 
         return redirect('/admin/news')->with('success', 'Berita berhasil dihapus.');
+    }
+
+    private function storeThumbnail(Request $request): string
+    {
+        $file = $request->file('thumbnail');
+        $defaultDisk = config('filesystems.default');
+        $disk = $defaultDisk === 'local'
+            ? (config('filesystems.disks.supabase') ? 'supabase' : (config('filesystems.disks.s3') ? 's3' : 'public'))
+            : $defaultDisk;
+
+        $ext = $file->extension() ?: 'jpg';
+        $filename = Str::random(32) . '.' . $ext;
+
+        if (in_array($disk, ['supabase', 's3'], true)) {
+            $path = $file->storePubliclyAs('news', $filename, $disk);
+        } else {
+            $path = $file->storeAs('news', $filename, $disk);
+        }
+
+        return Storage::disk($disk)->url($path);
     }
 
     private function buildMeta(string $mode): array
