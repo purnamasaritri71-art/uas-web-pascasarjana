@@ -101,12 +101,20 @@ class NewsController extends Controller
             }
         }
 
+        if (Schema::hasColumn($table, 'excerpt') && empty($payload['excerpt'])) {
+            $payload['excerpt'] = Str::limit(strip_tags((string) ($data['body'] ?? $data['title'])), 160);
+        }
+
         if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
             $payload['thumbnail'] = $this->storeThumbnail($request);
         }
 
         if (Schema::hasColumn($table, 'slug') && empty($payload['slug'])) {
             $payload['slug'] = Str::slug($data['title']) . '-' . time();
+        }
+
+        if (Schema::hasColumn($table, 'status') && empty($payload['status'])) {
+            $payload['status'] = 'published';
         }
 
         if (Schema::hasColumn($table, 'created_at')) {
@@ -162,6 +170,10 @@ class NewsController extends Controller
             if (array_key_exists($col, $data) && Schema::hasColumn($table, $col)) {
                 $payload[$col] = $data[$col];
             }
+        }
+
+        if (Schema::hasColumn($table, 'excerpt') && array_key_exists('excerpt', $payload) && $payload['excerpt'] === null) {
+            unset($payload['excerpt']);
         }
 
         if ($request->hasFile('thumbnail') && Schema::hasColumn($table, 'thumbnail')) {
