@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class NewsController extends Controller
 {
@@ -22,7 +23,7 @@ class NewsController extends Controller
 
             if ($search !== '') {
                 $query->where(function ($q) use ($table, $search) {
-                    foreach (['title', 'body', 'slug'] as $col) {
+                    foreach (['title', 'excerpt', 'body', 'slug'] as $col) {
                         if (Schema::hasColumn($table, $col)) {
                             $q->orWhere($col, 'like', '%' . $search . '%');
                         }
@@ -85,16 +86,22 @@ class NewsController extends Controller
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
+            'published_at' => ['nullable', 'date'],
             'thumbnail' => ['nullable', 'string', 'max:500'],
             'thumbnail_url' => ['nullable', 'string', 'max:500'],
         ]);
 
         $payload = [];
-        foreach (['title', 'body', 'thumbnail', 'thumbnail_url'] as $col) {
+        foreach (['title', 'excerpt', 'body', 'published_at', 'thumbnail', 'thumbnail_url'] as $col) {
             if (array_key_exists($col, $data) && Schema::hasColumn($table, $col)) {
                 $payload[$col] = $data[$col];
             }
+        }
+
+        if (Schema::hasColumn($table, 'slug') && empty($payload['slug'])) {
+            $payload['slug'] = Str::slug($data['title']) . '-' . time();
         }
 
         if (Schema::hasColumn($table, 'created_at')) {
@@ -139,13 +146,15 @@ class NewsController extends Controller
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
+            'published_at' => ['nullable', 'date'],
             'thumbnail' => ['nullable', 'string', 'max:500'],
             'thumbnail_url' => ['nullable', 'string', 'max:500'],
         ]);
 
         $payload = [];
-        foreach (['title', 'body', 'thumbnail', 'thumbnail_url'] as $col) {
+        foreach (['title', 'excerpt', 'body', 'published_at', 'thumbnail', 'thumbnail_url'] as $col) {
             if (array_key_exists($col, $data) && Schema::hasColumn($table, $col)) {
                 $payload[$col] = $data[$col];
             }
@@ -172,32 +181,45 @@ class NewsController extends Controller
 
     private function buildMeta(string $mode): array
     {
-        $headers = ['Judul', 'Tanggal', 'Aksi'];
+        $headers = ['Judul', 'Ringkasan', 'Tanggal', 'Status', 'Aksi'];
+        $fields = [
+            'title' => ['label' => 'Judul Berita', 'type' => 'text', 'required' => true],
+            'excerpt' => ['label' => 'Ringkasan', 'type' => 'textarea', 'rows' => 2],
+            'body' => ['label' => 'Isi Berita', 'type' => 'textarea', 'rows' => 5],
+            'published_at' => ['label' => 'Tanggal Terbit', 'type' => 'datetime-local'],
+            'thumbnail_url' => ['label' => 'URL Thumbnail', 'type' => 'text'],
+        ];
 
         return match ($mode) {
             'create' => [
                 'title' => 'Tambah Berita',
                 'desc' => 'Buat berita baru untuk portal.',
                 'button' => 'Simpan Berita',
+                'formTitle' => 'Tambah Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
                 'headers' => $headers,
+                'fields' => $fields,
             ],
             'edit' => [
                 'title' => 'Edit Berita',
                 'desc' => 'Perbarui isi atau gambar berita.',
                 'button' => 'Update Berita',
+                'formTitle' => 'Edit Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
                 'headers' => $headers,
+                'fields' => $fields,
             ],
             default => [
                 'title' => 'Kelola Berita',
                 'desc' => 'Tambah, ubah, dan hapus data berita.',
                 'button' => 'Tambah Berita',
+                'formTitle' => 'Form Berita',
                 'section' => 'berita',
                 'resource' => 'admin.news',
                 'headers' => $headers,
+                'fields' => $fields,
             ],
         };
     }
