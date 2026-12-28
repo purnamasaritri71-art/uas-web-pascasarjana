@@ -144,12 +144,12 @@
                   @endswitch
                   <td class="px-gutter-md py-3.5 text-right">
                     <div class="inline-flex items-center gap-1">
-                      <a href="{{ route($meta['resource'] . '.edit', $row->id) }}" aria-label="Ubah data" class="p-1.5 rounded text-light-primary hover:bg-light-surface-container">
+                      <a href="{{ route($meta['resource'] . '.edit', $slugOrId) }}" aria-label="Ubah data" class="p-1.5 rounded text-light-primary hover:bg-light-surface-container">
                         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit</span>
                       </a>
                       @php $isCurrentUser = ($modul === 'pengguna') && auth()->check() && ((string) auth()->id() === (string) ($row->id ?? '')); @endphp
                       @unless ($isCurrentUser)
-                        <form method="POST" action="{{ route($meta['resource'] . '.destroy', $row->id) }}" onsubmit="return confirm('Hapus entri ini?')">
+                        <form method="POST" action="{{ route($meta['resource'] . '.destroy', $slugOrId) }}" onsubmit="return confirm('Hapus entri ini?')">
                           @csrf
                           @method('DELETE')
                           <button type="submit" aria-label="Hapus data" class="p-1.5 rounded text-light-error hover:bg-light-error-container cursor-pointer">

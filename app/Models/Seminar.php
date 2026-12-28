@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMediaUrl;
+use App\Models\Concerns\ResolvesRouteBySlugOrId;
 use App\Models\Concerns\SearchesLike;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,7 +20,7 @@ class Seminar extends Model
 
     public const LEVEL_UMUM = 'Umum';
 
-    use HasFactory, HasMediaUrl, SearchesLike;
+    use HasFactory, HasMediaUrl, ResolvesRouteBySlugOrId, SearchesLike;
 
     protected function casts(): array
     {

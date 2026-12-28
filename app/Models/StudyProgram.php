@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMediaUrl;
+use App\Models\Concerns\ResolvesRouteBySlugOrId;
 use App\Models\Concerns\SearchesLike;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,7 +18,7 @@ class StudyProgram extends Model
 
     public const DEGREE_S3 = 'S3';
 
-    use HasFactory, HasMediaUrl, SearchesLike;
+    use HasFactory, HasMediaUrl, ResolvesRouteBySlugOrId, SearchesLike;
 
     public function getImageUrlAttribute(): ?string
     {

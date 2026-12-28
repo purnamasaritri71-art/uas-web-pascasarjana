@@ -195,6 +195,36 @@ class AdminCrudTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
     }
 
+    public function test_admin_can_open_news_edit_page_from_index_link_by_id_and_slug(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $news = News::factory()->for($admin)->create(['title' => 'Berita Uji Edit']);
+
+        $index = $this->actingAs($admin)->get(route('admin.news.index'))->assertOk();
+        $index->assertSee(route('admin.news.edit', $news));
+
+        $this->actingAs($admin)->get('/admin/news/'.$news->id.'/edit')
+            ->assertOk()
+            ->assertViewHas('item', fn ($item) => $item?->id === $news->id);
+
+        $this->actingAs($admin)->get(route('admin.news.edit', $news))
+            ->assertOk()
+            ->assertViewHas('item', fn ($item) => $item?->id === $news->id);
+
+        $this->actingAs($admin)->put('/admin/news/'.$news->id, [
+            'title' => 'Berita Uji Edit Diubah',
+            'excerpt' => 'Ringkasan diubah',
+            'body' => 'Isi diubah',
+        ])->assertRedirect(route('admin.news.index'));
+
+        $this->assertSame('Berita Uji Edit Diubah', $news->fresh()->title);
+
+        $this->actingAs($admin)->delete('/admin/news/'.$news->id)
+            ->assertRedirect(route('admin.news.index'));
+
+        $this->assertDatabaseMissing('news', ['id' => $news->id]);
+    }
+
     public function test_admin_index_is_paginated_and_searchable(): void
     {
         $admin = User::factory()->admin()->create();

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMediaUrl;
+use App\Models\Concerns\ResolvesRouteBySlugOrId;
 use App\Models\Concerns\SearchesLike;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['title', 'slug', 'excerpt', 'body', 'thumbnail', 'published_at', 'user_id'])]
 class News extends Model
 {
-    use HasFactory, HasMediaUrl, SearchesLike;
+    use HasFactory, HasMediaUrl, ResolvesRouteBySlugOrId, SearchesLike;
 
     protected function casts(): array
     {
