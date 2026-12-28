@@ -90,7 +90,7 @@ class NewsController extends Controller
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
             'published_at' => ['nullable', 'date'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'thumbnail' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $payload = [];
@@ -198,7 +198,7 @@ class NewsController extends Controller
             'excerpt' => ['label' => 'Ringkasan', 'type' => 'textarea', 'rows' => 2],
             'body' => ['label' => 'Isi Berita', 'type' => 'textarea', 'rows' => 5],
             'published_at' => ['label' => 'Tanggal Terbit', 'type' => 'datetime-local'],
-            'thumbnail' => ['label' => 'Thumbnail', 'type' => 'file'],
+            'thumbnail' => ['label' => 'Thumbnail', 'type' => 'file', 'required' => true],
         ];
 
         return match ($mode) {
