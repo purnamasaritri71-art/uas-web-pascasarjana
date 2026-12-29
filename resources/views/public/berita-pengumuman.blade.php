@@ -3,7 +3,7 @@
 @section('title', 'Berita & Pengumuman — Sekolah Pascasarjana Universitas Nusantara')
 
 @section('content')
-<main class="flex-1" x-data="{ filter: 'semua' }">
+<main class="flex-1">
     <section class="bg-light-primary-container text-light-on-primary border-b border-light-outline">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-sm">
         <nav aria-label="Breadcrumb" class="font-body text-body-sm text-light-on-primary-container flex items-center gap-1.5">
@@ -21,11 +21,22 @@
     <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Kategori Publikasi">
-          <button type="button" @click="filter = 'semua'" :class="filter === 'semua' ? 'bg-light-primary-container text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'" class="px-gutter-md py-2 rounded-full font-label text-label-md cursor-pointer">Semua</button>
-          <button type="button" @click="filter = 'berita'" :class="filter === 'berita' ? 'bg-light-primary-container text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'" class="px-gutter-md py-2 rounded-full font-label text-label-md cursor-pointer">Berita Kampus</button>
-          <button type="button" @click="filter = 'pengumuman'" :class="filter === 'pengumuman' ? 'bg-light-primary-container text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'" class="px-gutter-md py-2 rounded-full font-label text-label-md cursor-pointer">Pengumuman Resmi</button>
+          @foreach ([
+              'semua' => 'Semua',
+              'berita' => 'Berita Kampus',
+              'pengumuman' => 'Pengumuman Resmi',
+          ] as $key => $label)
+            <a href="{{ route('berita-pengumuman', array_filter(['kategori' => $key === 'semua' ? null : $key, 'q' => $term !== '' ? $term : null], fn ($value) => $value !== null)) }}"
+               role="tab"
+               aria-selected="{{ $kategori === $key ? 'true' : 'false' }}"
+               @if ($kategori === $key) aria-current="page" @endif
+               class="relative inline-flex items-center px-gutter-md py-2 rounded-full font-label text-label-md cursor-pointer {{ $kategori === $key ? 'bg-light-primary-container text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container' }}">{{ $label }}</a>
+          @endforeach
         </div>
         <form method="GET" action="{{ route('berita-pengumuman') }}" class="w-full md:w-80" role="search">
+          @if ($kategori !== 'semua')
+            <input type="hidden" name="kategori" value="{{ $kategori }}">
+          @endif
           <label class="flex flex-col gap-gutter-xs">
             <span class="sr-only font-label text-label-md">Cari berita atau pengumuman</span>
             <div class="relative flex items-center">
@@ -40,7 +51,7 @@
     <section class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
       <div class="lg:col-span-6 flex flex-col gap-gutter-md">
         @forelse ($items as $entry)
-          <article x-show="filter === 'semua' || filter === '{{ $entry->type }}'" data-category="{{ $entry->type }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-light-primary transition-colors duration-state-change">
+          <article data-category="{{ $entry->type }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-light-primary transition-colors duration-state-change">
             <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
               <span class="px-2.5 py-0.5 rounded-sm {{ $entry->type === 'berita' ? 'bg-light-primary-container text-light-on-primary-container' : 'bg-light-secondary-container text-light-on-secondary-container' }} font-label text-label-sm">{{ $entry->typeLabel }}</span>
               <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">{{ $entry->published_at?->translatedFormat('d M Y') ?? '—' }}</span>

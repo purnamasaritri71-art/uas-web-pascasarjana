@@ -30,54 +30,97 @@ class PublicController extends Controller
     public function beritaPengumuman(Request $request): View
     {
         $term = $request->string('q')->toString();
+        $kategoriInput = $request->string('kategori', $request->string('jenis', $request->string('tipe', $request->string('filter')))->toString())->toString();
+        $kategori = match (mb_strtolower(trim($kategoriInput))) {
+            'berita', 'berita-kampus', 'berita kampus', 'news' => 'berita',
+            'pengumuman', 'pengumuman-resmi', 'pengumuman resmi', 'announcement', 'announcements' => 'pengumuman',
+            default => 'semua',
+        };
 
-        $news = News::published()
-            ->when($term !== '', fn ($query) => $query->search($term, ['title', 'excerpt', 'body']))
-            ->get()
-            ->map(fn (News $item) => (object) [
-                'type' => 'berita',
-                'typeLabel' => 'Berita Kampus',
-                'title' => $item->title,
-                'summary' => $item->excerpt,
-                'body' => $item->body,
-                'imageUrl' => $item->thumbnail_url,
-                'published_at' => $item->published_at,
-                'route' => route('public.berita.show', $item),
-                'author' => $item->user?->name,
-            ]);
+        if ($kategori === 'berita') {
+            $items = News::published()
+                ->when($term !== '', fn ($query) => $query->search($term, ['title', 'excerpt', 'body']))
+                ->latest('published_at')
+                ->paginate(10)
+                ->withQueryString()
+                ->through(fn (News $item) => (object) [
+                    'type' => 'berita',
+                    'typeLabel' => 'Berita Kampus',
+                    'title' => $item->title,
+                    'summary' => $item->excerpt,
+                    'body' => $item->body,
+                    'imageUrl' => $item->thumbnail_url,
+                    'published_at' => $item->published_at,
+                    'route' => route('public.berita.show', $item),
+                    'author' => $item->user?->name,
+                ]);
+        } elseif ($kategori === 'pengumuman') {
+            $items = Announcement::published()
+                ->when($term !== '', fn ($query) => $query->search($term, ['title', 'body']))
+                ->latest('published_at')
+                ->paginate(10)
+                ->withQueryString()
+                ->through(fn (Announcement $item) => (object) [
+                    'type' => 'pengumuman',
+                    'typeLabel' => 'Pengumuman Resmi',
+                    'title' => $item->title,
+                    'summary' => $item->body,
+                    'body' => $item->body,
+                    'imageUrl' => null,
+                    'published_at' => $item->published_at,
+                    'route' => route('public.pengumuman.show', $item),
+                    'author' => $item->user?->name,
+                ]);
+        } else {
+            $news = News::published()
+                ->when($term !== '', fn ($query) => $query->search($term, ['title', 'excerpt', 'body']))
+                ->get()
+                ->map(fn (News $item) => (object) [
+                    'type' => 'berita',
+                    'typeLabel' => 'Berita Kampus',
+                    'title' => $item->title,
+                    'summary' => $item->excerpt,
+                    'body' => $item->body,
+                    'imageUrl' => $item->thumbnail_url,
+                    'published_at' => $item->published_at,
+                    'route' => route('public.berita.show', $item),
+                    'author' => $item->user?->name,
+                ]);
 
-        $announcements = Announcement::published()
-            ->when($term !== '', fn ($query) => $query->search($term, ['title', 'body']))
-            ->get()
-            ->map(fn (Announcement $item) => (object) [
-                'type' => 'pengumuman',
-                'typeLabel' => 'Pengumuman Resmi',
-                'title' => $item->title,
-                'summary' => $item->body,
-                'body' => $item->body,
-                'imageUrl' => null,
-                'published_at' => $item->published_at,
-                'route' => route('public.pengumuman.show', $item),
-                'author' => $item->user?->name,
-            ]);
+            $announcements = Announcement::published()
+                ->when($term !== '', fn ($query) => $query->search($term, ['title', 'body']))
+                ->get()
+                ->map(fn (Announcement $item) => (object) [
+                    'type' => 'pengumuman',
+                    'typeLabel' => 'Pengumuman Resmi',
+                    'title' => $item->title,
+                    'summary' => $item->body,
+                    'body' => $item->body,
+                    'imageUrl' => null,
+                    'published_at' => $item->published_at,
+                    'route' => route('public.pengumuman.show', $item),
+                    'author' => $item->user?->name,
+                ]);
 
-        $all = $news->concat($announcements)
-            ->sortByDesc('published_at')
-            ->values();
+            $all = $news->concat($announcements)
+                ->sortByDesc('published_at')
+                ->values();
 
-        $perPage = 10;
-        $page = max(1, (int) $request->query('page', 1));
-        $items = new LengthAwarePaginator(
-            $all->slice(($page - 1) * $perPage, $perPage)->values(),
-            $all->count(),
-            $perPage,
-            $page,
-            ['path' => $request->url(), 'query' => $request->query()]
-        );
+            $perPage = 10;
+            $page = max(1, (int) $request->query('page', 1));
+            $items = (new LengthAwarePaginator(
+                $all->slice(($page - 1) * $perPage, $perPage)->values(),
+                $all->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url()]
+            ))->withQueryString();
+        }
 
         return view('public.berita-pengumuman', [
             'items' => $items,
             'term' => $term,
+            'kategori' => $kategori,
             'featured' => $items->first(),
         ]);
     }
