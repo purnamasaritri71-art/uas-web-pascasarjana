@@ -41,13 +41,13 @@
           @if ($section === 'berita' || $section === 'pengumuman')
             <span>{{ $item->published_at?->translatedFormat('d F Y') ?? 'Draf' }}</span>
             @if ($item->user)
-              <span>• Oleh {{ $item->user->name }}</span>
+              <span>&bull; Oleh {{ $item->user->name }}</span>
             @endif
           @elseif ($section === 'seminar')
-            <span>{{ $item->event_date?->translatedFormat('d F Y • H:i') }}</span>
-            <span>• {{ $item->location }}</span>
+            <span>{{ $item->event_date?->translatedFormat('d F Y') }}</span>
+            <span>&bull; {{ $item->location }}</span>
           @elseif ($section === 'program-studi')
-            <span>{{ $item->degree }} @if ($item->accreditation) • Akreditasi {{ $item->accreditation }} @endif</span>
+            <span>{{ $item->degree }} @if ($item->accreditation) &bull; Akreditasi {{ $item->accreditation }} @endif</span>
           @endif
         </div>
       </div>
@@ -70,7 +70,7 @@
           </div>
           <div>
             <div class="font-label text-label-sm text-light-on-surface-variant">Waktu</div>
-            <div class="font-body text-body-md text-light-on-surface tabular-nums">{{ $item->event_date?->translatedFormat('d F Y • H:i') ?? '—' }}</div>
+            <div class="font-body text-body-md text-light-on-surface tabular-nums">{{ $item->event_date?->translatedFormat('d F Y, H:i') ?? '-' }}</div>
           </div>
           <div>
             <div class="font-label text-label-sm text-light-on-surface-variant">Lokasi</div>
@@ -79,15 +79,42 @@
         </div>
       @endif
 
-      @if ($section === 'program-studi' && $item->requirements)
-        <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
-          <h2 class="font-headline text-headline-sm text-light-primary">Syarat Umum</h2>
-          @foreach (explode("\n", $item->requirements) as $line)
-            @if (trim($line) !== '')
-              <p class="font-body text-body-md text-light-on-surface-variant">{{ $line }}</p>
-            @endif
-          @endforeach
+      @if ($section === 'program-studi')
+        @php
+          $lamaStudi = $item->degree === 'S3' ? '6 semester (3 tahun) target, maksimal sesuai ketentuan akademik' : '4 semester (2 tahun) target, maksimal sesuai ketentuan akademik';
+          $skemaKuliah = $item->degree === 'S3'
+            ? 'Perkuliahan tatap muka/hibrida, seminar riset, ujian kualifikasi, dan disertasi dengan bimbingan promotor.'
+            : 'Perkuliahan tatap muka/hibrida, tugas riset, seminar proposal/hasil, dan tesis dengan bimbingan dosen.';
+        @endphp
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-primary">Lama Studi</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ $lamaStudi }}</p>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-primary">Skema Kuliah</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ $skemaKuliah }}</p>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-primary">Info Pendaftaran</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Pendaftaran melalui jalur Admisi &amp; PMB Daring Universitas Nusantara sesuai periode penerimaan.</p>
+            <a href="https://pmb.universitas-nusantara.ac.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:text-light-secondary">
+              <span>Buka PMB Daring</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
         </div>
+
+        @if ($item->requirements)
+          <div class="bg-light-surface-container-low rounded-md p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-primary">Syarat Umum</h2>
+            @foreach (explode("\n", $item->requirements) as $line)
+              @if (trim($line) !== '')
+                <p class="font-body text-body-md text-light-on-surface-variant">{{ $line }}</p>
+              @endif
+            @endforeach
+          </div>
+        @endif
       @endif
 
       <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md font-body text-body-lg text-light-on-surface text-pretty">

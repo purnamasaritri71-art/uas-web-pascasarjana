@@ -1,4 +1,4 @@
-﻿@extends('layouts.public')
+@extends('layouts.public')
 
 @section('title', 'Jadwal & Detail Seminar — Sekolah Pascasarjana Universitas Nusantara')
 
@@ -97,6 +97,12 @@
             @if ($seminar->poster_url)
               <img src="{{ $seminar->poster_url }}" alt="Poster {{ $seminar->title }}" class="h-40 w-full rounded object-cover border border-light-outline-variant">
             @endif
+            <div class="pt-1">
+              <a href="{{ route('public.seminar.show', $seminar) }}" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:text-light-secondary">
+                <span>Lihat Detail</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
           </article>
         @empty
           <div class="md:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">

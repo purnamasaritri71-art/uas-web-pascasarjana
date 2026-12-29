@@ -124,6 +124,7 @@ globalThis.tailwind.config = {
   @stack('head')
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+  <div class="sticky top-0 z-40 shadow-sm">
   <!-- Top Utility Bar -->
   <div class="bg-light-primary text-light-on-primary-container border-b border-light-primary-container">
     <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-2 flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -148,7 +149,7 @@ globalThis.tailwind.config = {
   </div>
 
   <!-- Main Navbar -->
-  <header class="bg-light-primary-container text-light-on-primary border-b-2 border-gold sticky top-0 z-40 shadow-sm">
+  <header class="bg-light-primary-container text-light-on-primary border-b-2 border-gold">
     <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-3.5 flex items-center justify-between gap-gutter-md">
       <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm">
         <div class="w-10 h-10 rounded bg-gold-bright text-light-on-secondary-container flex items-center justify-center shrink-0">
@@ -185,6 +186,7 @@ globalThis.tailwind.config = {
       <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="py-2 px-3 rounded text-gold-bright hover:bg-light-primary-container">Portal Pengelola</a>
     </nav>
   </header>
+  </div>
 
   @yield('content')
   <!-- Footer Tautan Sistem Informasi -->
